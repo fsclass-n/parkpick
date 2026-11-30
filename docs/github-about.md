@@ -18,10 +18,10 @@
 ## Website
 
 ```text
-https://parkpick.onrender.com
+https://fsclass-n.github.io/parkpick/
 ```
 
-보조: 데모는 https://parkpick.netlify.app , 포트폴리오 페이지는 https://fsclass-n.github.io/parkpick/
+보조 링크(README·Pages 본문에 기재): 실제 서비스 https://parkpick.onrender.com , Mock 데모 https://parkpick.netlify.app
 
 ## Topics (8개)
 
