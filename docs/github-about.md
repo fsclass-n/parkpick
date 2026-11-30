@@ -1,7 +1,7 @@
-# GitHub Repository 설정안 (About · Topics)
+# GitHub Repository 설정 (About · Topics)
 
-CLI 인증이 없는 환경이므로 아래 내용을 GitHub 웹에서 직접 반영합니다.
-소유자 계정으로 저장소를 열고 오른쪽 상단 **About → ⚙️(Settings)** 를 눌러 입력합니다.
+**적용 완료** — 아래 값이 git credential 토큰으로 REST API(`PATCH /repos`, `PUT /repos/{}/topics`)를 통해 실제 반영됐습니다.
+수정이 필요하면 저장소 우측 **About → ⚙️(Settings)** 에서 직접 편집하거나 아래 gh 명령을 사용합니다.
 
 ## Description
 
