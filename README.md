@@ -15,6 +15,21 @@
 | Frontend | https://parkpick.onrender.com | Render Static Site |
 | Backend API | https://parkpick-api.onrender.com | Render Web Service · `/docs` Swagger |
 
+## 🎬 발표·시연 영상 (10분)
+
+[![parkpick 10분 발표·시연](docs/video/video-thumbnail.png)](docs/video/parkpick_final.mp4)
+
+[본편 `parkpick_final.mp4`](docs/video/parkpick_final.mp4) (1080p · 81MB · 내레이션 홍기흥) · [60초 하이라이트](docs/video/parkpick_highlight.mp4) · [자막 SRT](docs/video/parkpick_final.srt)
+
+| 시간 | 내용 |
+|---|---|
+| 00:00 | PPT 발표 — 문제 정의·아키텍처·기술 선택·실시간 파이프라인·권한·CI/CD·트러블슈팅 |
+| 03:00 | 일반 사용자 — 전광판·실시간 관제·CCTV 분석 뷰·주차 유도·내 차 찾기·운영 리포트·관리자 차단 |
+| 06:30 | 테스트 관리자 — 대시보드·회원 관리(읽기 전용)·이벤트 관제·AI 리포트·API 문서·CI |
+| 09:00 | 클로징 — 회고(한계·로드맵)·Q&A |
+
+> 시연은 Mock 데이터(시뮬레이터)이고 AI 지표는 학습 전 샘플 값입니다. 내레이션은 합성 음성(ko-KR-HyunsuMultilingualNeural)입니다. 재제작: `docs/video/tools/`
+
 ## 👥 팀 구성
 
 | 이름 | 역할 | 주요 담당 업무 |
