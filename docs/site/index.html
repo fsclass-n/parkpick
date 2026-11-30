@@ -3,124 +3,312 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>parkpick | AI 주차관제 및 유도 시스템 프로젝트 안내</title>
-  <meta name="description" content="주차 이동체 영상 데이터 기반 AI 주차관제 및 유도 시스템 parkpick 프로젝트 안내 페이지" />
+  <title>ParkPick | AI 주차관제·유도 플랫폼 포트폴리오</title>
+  <meta name="description" content="주차 이동체 인지 영상 데이터 기반 AI 주차관제·유도 플랫폼 ParkPick — B2B 주차관제 SaaS 포트폴리오" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --brand: #2459e0; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; }
+    :root {
+      --bg: #0a0f1a; --bg2: #0e1524; --card: #111a2c; --line: #22304a;
+      --ink: #e7edf6; --muted: #93a3bb; --brand: #35c48d; --brand2: #2b8fe0;
+      --amber: #f5b942; --red: #ef5350;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Noto Sans KR", system-ui, sans-serif; color: #1e293b; background: #f8fafc; line-height: 1.6; }
-    h1, h2, h3 { font-family: "IBM Plex Sans KR", sans-serif; color: var(--ink); margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Noto Sans KR", system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+    h1, h2, h3 { font-family: "IBM Plex Sans KR", sans-serif; margin: 0; line-height: 1.3; }
     a { color: var(--brand); text-decoration: none; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header { background: linear-gradient(135deg, #020617, #142a63 55%, #2459e0); color: #fff; padding: 72px 0 88px; }
-    header h1 { color: #fff; font-size: clamp(30px, 5vw, 48px); line-height: 1.25; }
-    header p { color: #cbd5e1; max-width: 720px; font-size: 17px; }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; color: #d9e5ff; margin-bottom: 20px; }
-    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 15px; background: #fff; color: var(--brand); }
-    .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
-    section { padding: 56px 0 0; }
-    h2 { font-size: 24px; margin-bottom: 20px; }
-    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-    .card h3 { font-size: 18px; margin-bottom: 6px; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; font-size: 15px; }
+    img { max-width: 100%; border-radius: 10px; display: block; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ─────────────────────────── */
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(10,15,26,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; align-items: center; gap: 20px; height: 56px; overflow-x: auto; }
+    nav .logo { font-weight: 700; font-family: "IBM Plex Sans KR"; color: var(--brand); white-space: nowrap; }
+    nav .logo em { color: var(--ink); font-style: normal; }
+    nav a.lnk { color: var(--muted); font-size: 14px; white-space: nowrap; }
+    nav a.lnk:hover { color: var(--ink); }
+
+    /* ── Hero ────────────────────────── */
+    header.hero { position: relative; padding: 84px 0 96px; overflow: hidden;
+      background: linear-gradient(160deg, #060b14 30%, #0c1f2e 70%, #0f2b25); }
+    header.hero::after { content: ""; position: absolute; inset: 0;
+      background: url(images/garage-dark.jpg) center/cover no-repeat; opacity: .14; pointer-events: none; }
+    header.hero .wrap { position: relative; }
+    .kicker { display: inline-block; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--brand);
+      color: var(--brand); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(32px, 5.4vw, 56px); }
+    .hero h1 b { color: var(--brand); }
+    .hero p.lead { color: var(--muted); max-width: 760px; font-size: 17px; margin: 18px 0 0; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      background: var(--brand); color: #06231a; }
+    .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--brand); color: var(--brand); }
+    .hero-img { margin-top: 44px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+
+    /* ── Sections ────────────────────── */
+    section { padding: 72px 0 0; }
+    .sec-label { color: var(--brand); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { font-size: clamp(24px, 3.4vw, 34px); margin: 8px 0 10px; }
+    .sec-sub { color: var(--muted); margin: 0 0 28px; max-width: 720px; }
+    .grid { display: grid; gap: 16px; }
+    .grid.c2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid.c3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card h3 .ico { color: var(--brand); margin-right: 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .card img { margin-bottom: 14px; border: 1px solid var(--line); }
+
+    /* tables */
+    table { width: 100%; border-collapse: collapse; background: var(--card);
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; }
     th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: #f1f5f9; font-size: 13px; color: var(--muted); }
-    .flow { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); counter-reset: step; }
-    .flow .card::before { counter-increment: step; content: "STEP " counter(step); display: block; font-size: 12px; font-weight: 700; color: var(--brand); margin-bottom: 6px; }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; font-size: 14px; }
+    th { background: #0d1626; color: var(--muted); font-size: 12.5px; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: 0; }
+    td b { color: var(--ink); }
+    .tag { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(53,196,141,.14); color: var(--brand); }
+    .tag.b { background: rgba(43,143,224,.16); color: #6db7f2; }
+    .tag.y { background: rgba(245,185,66,.14); color: var(--amber); }
+
+    /* parking status legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 22px; }
+    .legend span { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--muted); }
     .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-    footer { margin-top: 72px; background: #020617; color: #94a3b8; padding: 32px 0; font-size: 13px; }
-    .top { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 8px 20px rgba(36,89,224,.35); }
+
+    /* mermaid */
+    .diagram { background: #0d1626; border: 1px solid var(--line); border-radius: 14px; padding: 18px; overflow-x: auto; }
+    .mermaid { display: flex; justify-content: center; }
+    .mermaid svg { max-width: 100%; }
+
+    /* gallery */
+    .shots { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .shots figure { margin: 0; }
+    .shots img { border: 1px solid var(--line); }
+    .shots figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+    /* video */
+    .video-card { position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .video-card a { display: block; position: relative; }
+    .video-card img { border-radius: 0; }
+    .video-card .play { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.35); }
+    .video-card .play i { width: 74px; height: 74px; border-radius: 50%; background: var(--brand); display: grid; place-items: center;
+      font-style: normal; font-size: 26px; color: #06231a; }
+
+    footer { margin-top: 84px; border-top: 1px solid var(--line); background: #070c14; color: var(--muted); font-size: 13px; }
+    footer .wrap { padding-top: 30px; padding-bottom: 30px; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+    .top { position: fixed; right: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 50%; border: 0;
+      background: var(--brand); color: #06231a; font-size: 20px; cursor: pointer; box-shadow: 0 8px 24px rgba(53,196,141,.4); }
+    @media (max-width: 640px) { section { padding-top: 56px; } .hero { padding: 56px 0 64px; } }
   </style>
 </head>
 <body>
-  <header>
+  <nav>
     <div class="wrap">
-      <span class="badge">AI 모델 및 K-AI 데이터 분석을 통한 기업 수요 반영 비즈니스 플랫폼 구축</span>
-      <h1>parkpick<br />주차 이동체 영상 데이터 기반<br />AI 주차관제 및 유도 시스템</h1>
-      <p>주차장 CCTV와 AI Hub ‘주차 관련 이동체 인지 영상’ 데이터를 AI 객체 탐지·추적 모델로 분석해 주차면 점유를 실시간 판별하고, 운전자에게는 빈 자리 유도를, 운영사에게는 관제 대시보드를 제공하는 B2B 솔루션입니다.</p>
+      <span class="logo">park<em>pick</em></span>
+      <a class="lnk" href="#about">소개</a>
+      <a class="lnk" href="#features">기능</a>
+      <a class="lnk" href="#stack">기술 스택</a>
+      <a class="lnk" href="#arch">아키텍처</a>
+      <a class="lnk" href="#demo">시연</a>
+      <a class="lnk" href="#dev">개발 과정</a>
+      <a class="lnk" href="#resources">자료</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="kicker">K-AI 데이터 분석 × 영상 AI × B2B SaaS</span>
+      <h1><b>ParkPick</b><br />CCTV가 읽는 주차장,<br />AI가 안내하는 빈 자리</h1>
+      <p class="lead">주차장 CCTV 영상을 AI 이동체 탐지·추적으로 분석해 주차면 점유를 실시간 판별합니다.
+        운전자에게는 빈 자리 유도와 내 차 찾기를, 운영사에게는 관제 대시보드와 AI 운영 리포트를 제공하는
+        주차 이동체 인지 영상 데이터 기반 AI 주차관제·유도 플랫폼입니다.</p>
       <div class="btns">
-        <a class="btn" href="https://parkpick.onrender.com">서비스 바로가기</a>
-        <a class="btn ghost" href="https://parkpick.netlify.app">Netlify 데모 (Mock)</a>
+        <a class="btn" href="https://parkpick.onrender.com">실제 서비스</a>
+        <a class="btn ghost" href="https://parkpick.netlify.app">Mock 데모</a>
         <a class="btn ghost" href="https://parkpick-api.onrender.com/docs">API 문서</a>
-        <a class="btn ghost" href="https://github.com/fsclass-n/parkpick">GitHub</a>
+        <a class="btn ghost" href="https://github.com/fsclass-n/parkpick">GitHub 저장소</a>
       </div>
+      <div class="hero-img"><img src="images/home-hero.jpg" alt="ParkPick 홈 화면 — LED 전광판과 실시간 주차 현황" /></div>
     </div>
   </header>
 
   <main class="wrap">
-    <section>
+
+    <section id="about">
+      <span class="sec-label">About</span>
+      <h2>왜 만드는가</h2>
+      <p class="sec-sub">과정 주제: AI 모델 및 K-AI 데이터 분석을 통한 기업 수요 반영 비즈니스 플랫폼 구축 · 3조 4인 프로젝트</p>
+      <div class="grid c3">
+        <div class="card"><h3><span class="ico">■</span>문제</h3>
+          <p>운전자는 빈 자리를 찾아 주차장을 배회하고, 운영사는 수십 대 CCTV를 사람이 주시할 수 없습니다. 점유 데이터가 없어 회전율·혼잡도 기반의 운영 개선도 어렵습니다.</p></div>
+        <div class="card"><h3><span class="ico">■</span>해결</h3>
+          <p>기존 CCTV만으로 이동체를 탐지·추적해 주차면 점유를 실시간 디지털화합니다. 빈 자리 유도·내 차 찾기·이상 이벤트 관제·AI 운영 리포트까지 한 플랫폼으로 제공합니다.</p></div>
+        <div class="card"><h3><span class="ico">■</span>데이터</h3>
+          <p>AI Hub '주차 관련 이동체 인지 영상' 등 K-AI 공공 데이터셋으로 차량·보행자·이륜차 인식 모델을 학습하고, 점유 이력을 분석 데이터로 축적합니다.</p></div>
+      </div>
+      <div class="legend" style="margin-top:24px">
+        <span><i style="background:#35c48d"></i>빈 자리</span>
+        <span><i style="background:#ef5350"></i>점유</span>
+        <span><i style="background:#4f8ff7"></i>장애인 전용</span>
+        <span><i style="background:#2fd4e8"></i>전기차 충전</span>
+        <span><i style="background:#f5b942"></i>예약·임시</span>
+        <span><i style="background:#ff8a3d"></i>이상 이벤트</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <span class="sec-label">Features</span>
       <h2>주요 기능</h2>
-      <div class="grid">
-        <div class="card"><h3>실시간 관제</h3><p>층·구역별 주차면 맵과 CCTV 영상 분석(바운딩 박스·추적 ID)을 WebSocket으로 실시간 갱신</p></div>
-        <div class="card"><h3>주차 유도</h3><p>입구에서 가장 가까운 빈 주차면(일반·장애인·전기차) 추천과 진입 경로 안내</p></div>
-        <div class="card"><h3>내 차 찾기</h3><p>번호판 OCR 인식 결과로 차량 번호만 입력하면 주차 위치·경과 시간 조회</p></div>
-        <div class="card"><h3>관리자 · 운영 리포트</h3><p>회원 권한 관리, mAP·인식률·점유율·회전율·혼잡도 통계, Gemini 운영 리포트</p></div>
+      <p class="sec-sub">일반 사용자·운영 관리자·테스트 관리자 3권한으로 나뉘는 B2B 주차관제 플랫폼</p>
+      <div class="grid c2">
+        <div class="card"><img src="images/monitor.jpg" alt="실시간 주차 관제 맵" />
+          <h3>실시간 주차 관제</h3><p>층·구역·주차면 맵의 6종 상태를 색상으로 표시하고 WebSocket으로 실시간 갱신. 장시간 모니터링용 다크 테마.</p></div>
+        <div class="card"><img src="images/monitor-cctv.jpg" alt="CCTV 영상 분석 뷰" />
+          <h3>영상 분석 뷰</h3><p>CCTV 프레임 위 이동체 탐지 바운딩 박스와 추적 ID 오버레이 — AI 판별 과정을 관제자가 바로 확인합니다.</p></div>
+        <div class="card"><img src="images/guide.jpg" alt="주차 유도" />
+          <h3>주차 유도·내 차 찾기</h3><p>입구에서 가장 가까운 빈 주차면과 경로 안내, 차량 번호 조회로 주차 위치·입차 시각 확인.</p></div>
+        <div class="card"><img src="images/admin.jpg" alt="관리자 대시보드" />
+          <h3>관리자·AI 리포트</h3><p>점유율·회전율·혼잡도 통계, 이상 이벤트 처리, 회원 권한 관리, Gemini 운영 리포트 — 운영 관리자 전용.</p></div>
       </div>
     </section>
 
-    <section>
-      <h2>처리 흐름</h2>
-      <div class="flow">
-        <div class="card"><h3>CCTV 영상 수집</h3><p>RTSP / 샘플 영상</p></div>
-        <div class="card"><h3>이동체 탐지·추적</h3><p>YOLO + ByteTrack</p></div>
-        <div class="card"><h3>점유 판별·OCR</h3><p>ROI 다각형 매칭, EasyOCR</p></div>
-        <div class="card"><h3>관제·유도</h3><p>FastAPI · WebSocket · React</p></div>
+    <section id="stack">
+      <span class="sec-label">Tech Stack</span>
+      <h2>기술 스택과 선택 이유</h2>
+      <table>
+        <tr><th>영역</th><th>기술</th><th>선택 이유</th></tr>
+        <tr><td><b>Frontend</b></td><td>React 19 · Vite · Tailwind CSS v4 · React Router · Recharts · FontAwesome</td><td>컴포넌트화된 관제 대시보드, 주차 상태 컬러 토큰, lazy 로딩으로 초기 번들 분할</td></tr>
+        <tr><td><b>Backend</b></td><td>Python 3.11 · FastAPI · SQLAlchemy 2.0 · Pydantic v2 · PyJWT</td><td>REST + WebSocket 동시 제공, /docs 자동 문서, 요청 검증·응답 스키마 공유</td></tr>
+        <tr><td><b>Database</b></td><td>TiDB Cloud(MySQL 호환) / SQLite</td><td>DATABASE_URL 하나로 로컬↔운영 전환하는 동일 코드</td></tr>
+        <tr><td><b>AI · Data</b></td><td>OpenCV · NumPy · Ultralytics YOLO · ByteTrack · OCR 추상화 · pandas</td><td>AI Hub 라벨→YOLO 변환, ROI 점유 판별(디바운싱), 번호판 OCR·마스킹</td></tr>
+        <tr><td><b>Generative AI</b></td><td>Google Gemini</td><td>점유·이벤트 데이터 기반 일/주간 운영 리포트 자동 생성</td></tr>
+        <tr><td><b>Infra</b></td><td>Docker · Render Blueprint · Netlify · GitHub Actions · GitHub Pages</td><td>Deploy Hook 없는 Git 연동 자동 배포, 서비스별 변경 경로 필터</td></tr>
+      </table>
+    </section>
+
+    <section id="arch">
+      <span class="sec-label">Architecture</span>
+      <h2>시스템 아키텍처</h2>
+      <p class="sec-sub">React 프런트엔드 → FastAPI(권한 미들웨어) → DB · AI 수집 파이프라인 → WebSocket 실시간 푸시</p>
+      <div class="diagram"><pre class="mermaid">
+flowchart LR
+    FE["React SPA<br/>관제·유도·내차찾기·관리자"]
+    subgraph BE["Backend (FastAPI)"]
+        MW["권한 미들웨어<br/>test_admin 쓰기 403"]
+        RT["REST API"]
+        WS["WS /ws/live"]
+        IG["수집 API /api/ingest"]
+    end
+    subgraph AI["AI 파이프라인"]
+        CV["탐지·추적<br/>YOLO·ByteTrack"]
+        OCC["ROI 점유 판별"]
+        OCR["번호판 OCR·마스킹"]
+    end
+    DB[("TiDB / SQLite")]
+    EXT["Gemini 리포트<br/>공공데이터 API"]
+    FE -- "REST · JWT" --> MW --> RT
+    FE <-. "실시간 푸시" .- WS
+    CV --> OCC --> IG --> RT
+    OCR --> IG
+    RT --> DB
+    RT --> EXT
+    RT --> WS
+      </pre></div>
+      <h3 style="margin:28px 0 10px">데이터베이스 설계 (ERD)</h3>
+      <div class="diagram"><pre class="mermaid">
+erDiagram
+    users ||--o{ audit_logs : performs
+    parking_lots ||--|{ floors : has
+    floors ||--|{ zones : has
+    zones ||--|{ spaces : has
+    spaces ||--o{ occupancy_logs : records
+    spaces ||--o{ events : raises
+    users { int id PK  string email  string role }
+    spaces { int id PK  string code  string status  int x1 }
+    occupancy_logs { int id PK  string plate_masked  datetime occupied_at }
+    events { int id PK  string type  string status }
+    reports { int id PK  string period  text content }
+      </pre></div>
+    </section>
+
+    <section id="demo">
+      <span class="sec-label">Demo</span>
+      <h2>시연 영상과 화면</h2>
+      <p class="sec-sub">10분 발표·시연 영상 — 문제 정의부터 테스트 관리자 읽기 전용 시연까지</p>
+      <div class="video-card">
+        <a href="https://github.com/fsclass-n/parkpick/blob/main/docs/video/parkpick_final.mp4">
+          <img src="images/demo-thumbnail.png" alt="ParkPick 발표·시연 영상 썸네일" />
+          <span class="play"><i>▶</i></span>
+        </a>
       </div>
-      <p class="legend" style="margin-top:20px">
-        <span><i style="background:#16a34a"></i>빈 자리</span><span><i style="background:#dc2626"></i>점유</span>
-        <span><i style="background:#2563eb"></i>장애인 전용</span><span><i style="background:#06b6d4"></i>전기차 충전</span>
-        <span><i style="background:#eab308"></i>예약/임시</span><span><i style="background:#f97316"></i>이상 이벤트</span>
-      </p>
+      <div class="grid c3" style="margin-top:14px">
+        <div class="card"><h3>본편 10분</h3><p><a href="https://github.com/fsclass-n/parkpick/blob/main/docs/video/parkpick_final.mp4">parkpick_final.mp4</a> — 발표·사용자 시연·테스트 관리자·회고</p></div>
+        <div class="card"><h3>하이라이트 60초</h3><p><a href="https://github.com/fsclass-n/parkpick/blob/main/docs/video/parkpick_highlight.mp4">parkpick_highlight.mp4</a> — 핵심 장면만 압축</p></div>
+        <div class="card"><h3>자막·도구</h3><p><a href="https://github.com/fsclass-n/parkpick/blob/main/docs/video/parkpick_final.srt">SRT 자막</a> · <a href="https://github.com/fsclass-n/parkpick/tree/main/docs/video/tools">제작 도구</a></p></div>
+      </div>
+      <div class="shots" style="margin-top:28px">
+        <figure><img src="images/main.jpg" alt="메인 화면" /><figcaption>홈 — LED 전광판과 실시간 현황 요약</figcaption></figure>
+        <figure><img src="images/findcar.jpg" alt="내 차 찾기" /><figcaption>내 차 찾기 — 번호로 위치·입차 시각 조회</figcaption></figure>
+        <figure><img src="images/login.jpg" alt="로그인" /><figcaption>로그인 — 테스트 계정·OAuth 3사·비밀번호 규칙</figcaption></figure>
+        <figure><img src="images/mobile-drawer.jpg" alt="모바일 드로어" /><figcaption>모바일 — 햄버거↔X 전환, 우측 슬라이드 드로어</figcaption></figure>
+      </div>
     </section>
 
-    <section>
-      <h2>팀 구성</h2>
+    <section id="dev">
+      <span class="sec-label">Development</span>
+      <h2>개발 과정과 문제 해결</h2>
+      <p class="sec-sub">실제로 부딪힌 이슈와 해결 방식 — 팀 회고에서 뽑은 사례</p>
       <table>
-        <thead><tr><th>이름</th><th>역할</th><th>주요 담당</th></tr></thead>
-        <tbody>
-          <tr><td>박미금 (조장)</td><td>PM / 프런트엔드 &amp; UI/UX</td><td>총괄·일정, React·Tailwind v4, 로그인·모바일 GNB, 주차면 맵·대시보드 시각화</td></tr>
-          <tr><td>홍기흥 (발표)</td><td>백엔드 &amp; 인프라</td><td>FastAPI·WebSocket, TiDB, Docker·CI/CD, Render·Netlify 배포</td></tr>
-          <tr><td>김모란</td><td>AI 모델링 (Computer Vision)</td><td>K-AI 데이터 전처리, YOLO 학습·평가, ByteTrack, 번호판 OCR</td></tr>
-          <tr><td>이오리</td><td>데이터 분석 &amp; 문서화</td><td>점유율·회전율·혼잡도 분석, Gemini 프롬프트, 산출물·진행일지</td></tr>
-        </tbody>
+        <tr><th>문제</th><th>원인</th><th>해결</th></tr>
+        <tr><td>페이지 이동 시 백화 현상</td><td>최신 Chromium의 window.scrollTo가 Promise 반환 → useEffect 클린업 오류</td><td>콜백을 블록{}로 작성 규칙화(AGENTS.md)</td></tr>
+        <tr><td>TestClient.delete 오류</td><td>Starlette 버전이 json 인자 미지원</td><td>호환 호출 방식으로 테스트 수정</td></tr>
+        <tr><td>시드 AttributeError</td><td>주차면 생성 순서·코드 불일치(B1-C05)</td><td>시드 데이터·로직 보정 + 회귀 테스트</td></tr>
+        <tr><td>pip 인코딩 실패</td><td>Windows pip 24의 cp949 파일 읽기</td><td>requirements 첫 줄 utf-8 헤더 유지</td></tr>
+        <tr><td>Render API 응답 지연</td><td>무료 티어 콜드 스타트</td><td>/health·/healthz·HEAD 별칭 + 외부 감시</td></tr>
+        <tr><td>번들 500kB 경고</td><td>초기 청크 과다</td><td>관제·리포트·관리자 라우트 lazy 로딩</td></tr>
       </table>
+      <h3 style="margin:28px 0 10px">팀 구성·기여</h3>
+      <table>
+        <tr><th>팀원</th><th>역할</th><th>주요 기여</th></tr>
+        <tr><td><b>박미금 (조장)</b></td><td>PM / 프런트엔드·UIUX</td><td>공통 레이아웃·로그인·주차면 맵·관제 대시보드·'관제실×노면 표시' 개편</td></tr>
+        <tr><td><b>홍기흥 (발표)</b></td><td>백엔드 & 인프라</td><td>FastAPI 전체·권한 미들웨어·WS·수집·리포트·Docker·CI/CD·영상 내레이션</td></tr>
+        <tr><td><b>김모란</b></td><td>AI 모델링 (CV)</td><td>라벨 변환·점유 디바운싱·OCR·마스킹·추론 파이프라인</td></tr>
+        <tr><td><b>이오리</b></td><td>데이터 분석 & 문서화</td><td>pandas 통계·Gemini 프롬프트·산출물·진행일지·발표자료</td></tr>
+      </table>
+      <div class="grid c3" style="margin-top:22px">
+        <div class="card"><h3>테스트</h3><p>백엔드 pytest 13건 + AI 5건 통과 · 프런트 프로덕션 빌드 성공 · 주요 화면 콘솔 오류 0건</p></div>
+        <div class="card"><h3>권한 검증</h3><p>test_admin 쓰기 요청은 미들웨어가 403 차단 — 프런트 우회 불가, 번호판 마스킹·감사 로그</p></div>
+        <div class="card"><h3>배포</h3><p>main push → CI 통과 → Render·Netlify·Pages 자동 배포 (Deploy Hook 미사용)</p></div>
+      </div>
     </section>
 
-    <section>
-      <h2>기술 스택</h2>
-      <table>
-        <tbody>
-          <tr><th>Frontend</th><td>React (Vite), Tailwind CSS v4, Recharts, FontAwesome</td></tr>
-          <tr><th>Backend</th><td>Python 3.11, FastAPI, WebSocket, SQLAlchemy, JWT</td></tr>
-          <tr><th>Database</th><td>TiDB Cloud / SQLite</td></tr>
-          <tr><th>AI / Data</th><td>Ultralytics YOLO, ByteTrack, OpenCV, EasyOCR, NumPy, pandas, Google Gemini API</td></tr>
-          <tr><th>Infra</th><td>Render, Netlify, GitHub Actions, GitHub Pages, Docker Compose</td></tr>
-        </tbody>
-      </table>
+    <section id="resources">
+      <span class="sec-label">Resources</span>
+      <h2>프로젝트 자료</h2>
+      <div class="grid c3">
+        <div class="card"><h3>📊 발표자료</h3><p><a href="https://github.com/fsclass-n/parkpick/blob/main/docs/프로젝트_발표자료.pptx">프로젝트_발표자료.pptx</a> — 기획·아키텍처·기능·결과</p></div>
+        <div class="card"><h3>📄 산출물 문서</h3><p><a href="https://github.com/fsclass-n/parkpick/tree/main/docs/산출물">산출물 5종(hwpx)</a> · <a href="https://github.com/fsclass-n/parkpick/tree/main/docs/pdf">PDF 모음</a> · <a href="https://github.com/fsclass-n/parkpick/blob/main/docs/프로젝트_진행일지/진행일지.md">진행일지</a></p></div>
+        <div class="card"><h3>💻 소스·문서</h3><p><a href="https://github.com/fsclass-n/parkpick">GitHub 저장소</a> · <a href="https://github.com/fsclass-n/parkpick#readme">README</a> · <a href="https://parkpick-api.onrender.com/docs">API 문서</a></p></div>
+      </div>
     </section>
 
-    <section>
-      <h2>테스트 계정</h2>
-      <table>
-        <thead><tr><th>구분</th><th>이메일</th><th>비밀번호</th><th>권한</th></tr></thead>
-        <tbody>
-          <tr><td>일반 사용자</td><td>user@parkpick.com</td><td>User1234!</td><td>관제·유도·내 차 찾기 (차량 12가3456)</td></tr>
-          <tr><td>테스트 관리자</td><td>testadmin@parkpick.com</td><td>Admin1234!</td><td>관리자 화면 읽기 전용</td></tr>
-        </tbody>
-      </table>
-    </section>
   </main>
 
   <footer>
-    <div class="wrap">데이터 출처: AI Hub(K-AI) ‘주차 관련 이동체 인지 영상’ · 공공데이터포털 &nbsp;|&nbsp; © 2026 parkpick. All rights reserved.</div>
+    <div class="wrap">
+      <span>© 2026 ParkPick · 3조 (박미금 조장 · 홍기흥 발표 · 김모란 · 이오리)</span>
+      <span>데이터 출처: AI Hub(K-AI 데이터셋) · 공공데이터포털 | [K-Digital] Final-Project</span>
+    </div>
   </footer>
-  <button class="top" aria-label="최상단으로 이동" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+  <button class="top" aria-label="최상단 이동" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+  </script>
 </body>
 </html>
