@@ -80,6 +80,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stage media for Pages
+        run: |
+          mkdir -p docs/site/media
+          cp docs/video/parkpick_final.mp4 docs/video/parkpick_highlight_3min.mp4 \
+             docs/video/video-thumbnail.png docs/video/highlight-thumbnail.png \
+             docs/video/parkpick_final.vtt docs/video/parkpick_highlight_3min.vtt docs/site/media/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/site

@@ -44,7 +44,7 @@
 | 🎮 데모 | Netlify Mock 데모 (백엔드 불필요) | https://parkpick.netlify.app |
 | ⚙️ API | Backend API · Swagger `/docs` | https://parkpick-api.onrender.com |
 | 📖 소개 | 프로젝트 포트폴리오 페이지 | https://fsclass-n.github.io/parkpick/ |
-| 🎬 시연 | 10분 발표·시연 영상 / 60초 하이라이트 | [본편](docs/video/parkpick_final.mp4) · [하이라이트](docs/video/parkpick_highlight.mp4) · [자막](docs/video/parkpick_final.srt) |
+| 🎬 시연 | 10분 발표·시연 영상 / 3분 · 60초 하이라이트 | [본편](docs/video/parkpick_final.mp4) · [3분 하이라이트](docs/video/parkpick_highlight_3min.mp4) · [60초](docs/video/parkpick_highlight.mp4) · [자막](docs/video/parkpick_final.srt) |
 | 📊 발표 | 발표자료 PPTX | [다운로드](docs/프로젝트_발표자료.pptx) |
 | 📄 산출물 | 진행일지·산출물(hwpx)·PDF | [docs/](docs/README.md) · [docs/pdf/](docs/pdf) |
 | 💻 소스 | 소스코드 | https://github.com/fsclass-n/parkpick |
