@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>parkpick — CCTV가 빈 자리 안내판이 됩니다</title>
+<meta name="description" content="주차 이동체 인지 영상 데이터 기반 AI 주차관제·유도 플랫폼 parkpick 포트폴리오. 이미 설치된 CCTV로 주차면 점유를 판별하고 빈 자리 유도·내 차 찾기·이상 이벤트 관제를 제공합니다." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="parkpick — CCTV가 빈 자리 안내판이 됩니다" />
+<meta property="og:description" content="AI 주차관제·유도 플랫폼 · 10분 발표·시연 영상, 3분 하이라이트, 실제 배포 서비스" />
+<meta property="og:image" content="https://fsclass-n.github.io/parkpick/docs/video/video-thumbnail.png" />
+<meta property="og:url" content="https://fsclass-n.github.io/parkpick/" />
+<meta name="theme-color" content="#060a14" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a6cf0'/%3E%3Cpath d='M11 8h7a5 5 0 010 10h-4v6h-3z M14 11v4h4a2 2 0 000-4z' fill='%23fff' fill-rule='evenodd'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" />
+<style>
+:root{
+  --asphalt:#060a14;--asphalt-2:#0b1220;--asphalt-3:#111a2b;--asph-line:#1f2b42;
+  --concrete:#eceef2;--concrete-2:#f6f7f9;--concrete-line:#d4d8e0;
+  --paint:#facc15;--paint-soft:#fde68a;--led:#34f5a1;--brand:#3a6cf0;--brand-deep:#1c46b8;
+  --st-empty:#16a34a;--st-occupied:#dc2626;--st-disabled:#2563eb;--st-ev:#06b6d4;--st-reserved:#eab308;--st-alert:#f97316;
+  --ink:#111a2b;--muted:#4b5563;--muted-d:#9fb0c8;
+  --font:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--asphalt);line-height:1.65;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--paint);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono)}
+
+/* ── header ── */
+header.top{position:fixed;inset:0 0 auto 0;z-index:60;height:60px;background:rgba(6,10,20,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--asph-line);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:100%}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}.logo b{color:var(--paint)}
+nav.menu{display:flex;gap:4px;margin-left:auto}
+nav.menu a{text-decoration:none;font-size:14px;color:#c6d2e6;padding:6px 11px;border-radius:6px;display:flex;gap:6px;align-items:baseline}
+nav.menu a small{font-family:var(--mono);font-size:10px;color:var(--paint);opacity:.85}
+nav.menu a:hover{background:rgba(255,255,255,.07);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.y{background:var(--paint);color:#1a1405}
+.btn.g{background:transparent;color:#fff;border-color:#34415c}.btn.g:hover{border-color:var(--paint);color:var(--paint)}
+.btn.sm{padding:8px 14px;font-size:13.5px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #34415c;color:#fff;width:42px;height:42px;border-radius:8px;position:relative}
+.burger i,.burger i::before,.burger i::after{position:absolute;left:11px;width:18px;height:2px;background:#fff;content:"";transition:.25s}
+.burger i{top:19px}.burger i::before{top:-6px;left:0}.burger i::after{top:6px;left:0}
+.burger[aria-expanded=true] i{background:transparent}
+.burger[aria-expanded=true] i::before{top:0;transform:rotate(45deg)}.burger[aria-expanded=true] i::after{top:0;transform:rotate(-45deg)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--paint);width:0}
+.drawer{position:fixed;top:60px;right:0;bottom:0;width:min(78vw,320px);background:var(--asphalt-2);border-left:1px solid var(--asph-line);z-index:59;transform:translateX(102%);transition:transform .3s;padding:18px;display:flex;flex-direction:column;gap:4px}
+.drawer.open{transform:none}
+.drawer a{color:#e7edf8;text-decoration:none;padding:13px 12px;border-radius:8px;display:flex;justify-content:space-between;border-bottom:1px dashed var(--asph-line)}
+.drawer a small{font-family:var(--mono);color:var(--paint)}
+
+/* ── floor rail ── */
+.rail{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:55;width:64px;color:#fff}
+.rail ul{list-style:none;margin:0;padding:10px 0;background:rgba(6,10,20,.82);border:1px solid var(--asph-line);border-radius:10px;backdrop-filter:blur(6px);position:relative}
+.rail li a{display:block;text-align:center;text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:700;padding:5px 0;color:#6b7c99;line-height:1.25}
+.rail li a small{display:block;font-size:9px;font-weight:500;letter-spacing:0}
+.rail li.on a{color:var(--led);text-shadow:0 0 8px rgba(52,245,161,.45)}
+.rail .car{position:absolute;left:-17px;width:22px;top:calc(var(--p,0)*100%);transition:top .12s linear;transform:translateY(-50%)}
+.rail .cur,.rail .lane{display:none}
+
+/* ── common section ── */
+section.floor{position:relative;padding:112px 0 100px;overflow:hidden}
+section.dark{background:var(--asphalt-2);color:#e7edf8}
+section.light{background:var(--concrete);color:var(--ink)}
+section.floor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--paint) 0 36px,transparent 36px 72px);opacity:.55}
+.pillar{display:flex;align-items:stretch;gap:0;margin-bottom:34px}
+.pillar .no{font-family:var(--mono);font-weight:800;font-size:clamp(64px,10vw,128px);line-height:.9;padding:10px 20px 6px;background:var(--asphalt);color:var(--paint);border:3px solid var(--paint);border-radius:6px 0 0 6px;letter-spacing:-.05em}
+.light .pillar .no{background:var(--ink)}
+.pillar .tt{border:3px solid var(--paint);border-left:0;border-radius:0 6px 6px 0;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;background:rgba(250,204,21,.08)}
+.pillar .tt span{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--paint)}
+.light .pillar .tt span{color:#7a5d00}
+.pillar h2{margin:2px 0 0;font-size:clamp(22px,3.2vw,36px);line-height:1.2;letter-spacing:-.02em}
+.lead{max-width:760px;font-size:17px;margin:0 0 30px}
+.dark .lead{color:var(--muted-d)}.light .lead{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.stall{position:relative;border:1px solid;border-bottom:0;border-radius:8px 8px 0 0;padding:22px 22px 26px}
+.stall::after{content:"";position:absolute;left:-1px;right:-1px;bottom:0;border-bottom:2px dashed}
+.dark .stall{border-color:#34415c;background:var(--asphalt-3)}.dark .stall::after{border-color:#34415c}
+.light .stall{border-color:#aeb5c2;background:#fff}.light .stall::after{border-color:#aeb5c2}
+.code{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--paint);letter-spacing:.06em}
+.light .code{color:#8a6b00}
+.stall h3{margin:6px 0 8px;font-size:19px;letter-spacing:-.01em}
+.stall p{margin:0;font-size:15px}.dark .stall p{color:var(--muted-d)}.light .stall p{color:var(--muted)}
+.sep{height:22px;margin:56px 0 0;background:repeating-linear-gradient(90deg,currentColor 0 22px,transparent 22px 44px) center/100% 2px no-repeat;opacity:.3;position:relative}
+.watch{margin-top:18px;display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:13px;font-weight:700;border:1px solid var(--paint);color:var(--paint);background:transparent;padding:8px 14px;border-radius:6px}
+.light .watch{color:#7a5d00;border-color:#b18900}
+.watch:hover{background:var(--paint);color:#1a1405}
+.tape{display:inline-block;background:repeating-linear-gradient(-45deg,var(--paint) 0 8px,#1a1405 8px 16px);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:3px;text-shadow:0 0 3px #000,0 0 3px #000;letter-spacing:.04em}
+.tape.o{background:repeating-linear-gradient(-45deg,var(--st-alert) 0 8px,#2b1204 8px 16px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s}
+.rv.in{opacity:1;transform:none}
+
+/* ── 1F hero ── */
+#f1{padding:120px 0 90px;background:radial-gradient(1200px 500px at 85% 20%,#10213f 0,transparent 60%),var(--asphalt);color:#fff}
+#f1::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
+.barrier{position:absolute;top:60px;left:0;right:0;height:26px;background:repeating-linear-gradient(-45deg,var(--paint) 0 22px,#0a0d14 22px 44px);transform-origin:left center;animation:lift .9s .3s cubic-bezier(.6,0,.3,1) forwards;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+@keyframes lift{to{transform:translateY(-14px) scaleY(.35);opacity:.45}}
+.hero{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:46px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--paint);letter-spacing:.16em;display:flex;gap:10px;align-items:center}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--paint)}
+.hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.08;letter-spacing:-.035em;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--paint)}
+.hero p.sub{font-size:18px;color:var(--muted-d);max-width:540px;margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chip{border:1px solid #34415c;border-radius:999px;padding:5px 13px;font-size:13px;color:#c6d2e6}
+.chip b{color:var(--paint);font-weight:700;margin-right:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.board{background:#03060d;border:2px solid var(--paint);border-radius:10px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 4px #0a0f1c}
+.board .hd{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--paint);margin-bottom:10px}
+.board .hd .live{color:var(--led)}
+.led{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.led div{background:#060d0b;border:1px solid #12352a;border-radius:6px;padding:8px 10px}
+.led small{display:block;font-size:11px;color:#6fae95}
+.led b{font-family:var(--mono);font-size:30px;font-weight:800;color:var(--led);text-shadow:0 0 10px rgba(52,245,161,.4);letter-spacing:.04em}
+.led b i{font-style:normal;font-size:13px;color:#4c8b72;margin-left:4px}
+.mapbox{background:#080e1b;border-radius:6px;border:1px solid #17233a}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin-top:12px}
+.mapbar .note{font-size:11.5px;color:#7d8da8}
+.mapmsg{font-size:12.5px;color:var(--paint);font-family:var(--mono);min-height:20px;margin-top:8px}
+.sp-empty{fill:rgba(22,163,74,.22);stroke:#16a34a}.sp-occ{fill:rgba(220,38,38,.28);stroke:#dc2626}
+.sp-car{fill:#dc2626;opacity:.9}
+.sp.flash{animation:fl .7s 2}
+@keyframes fl{50%{filter:brightness(2.2)}}
+.route{fill:none;stroke:var(--paint);stroke-width:5;stroke-dasharray:14 10;stroke-linecap:round;stroke-linejoin:round;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.target{fill:none;stroke:var(--paint);stroke-width:4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:13px}
+.legend li{display:flex;gap:7px;align-items:center}
+.legend i{width:11px;height:18px;border-radius:2px;border:2px solid;display:inline-block}
+
+/* ── B1 video wall ── */
+.wall{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.mon{background:#05080f;border:1px solid #2a3750;border-radius:10px;padding:12px 12px 14px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.mon .bar{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#a7b6cf;margin-bottom:9px;letter-spacing:.08em}
+.mon .bar .rec{color:#ff5a5a}.mon .bar .rec::before{content:"●";margin-right:6px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.screen img.poster,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen video{opacity:0;transition:opacity .3s;background:#000}
+.screen.live video{opacity:1}
+.screen.live img.poster,.screen.live .playbtn{opacity:0;pointer-events:none}
+.screen img.poster{transition:opacity .3s}
+.playbtn{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.5));border:0;color:#fff;transition:opacity .3s}
+.playbtn span{width:78px;height:78px;border-radius:50%;background:var(--paint);color:#1a1405;display:grid;place-items:center;font-size:26px;padding-left:5px;box-shadow:0 0 0 8px rgba(250,204,21,.22)}
+.playbtn:hover span{transform:scale(1.07)}
+.dur{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.72);color:#fff;padding:3px 8px;border-radius:4px}
+.tc{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:12px;background:rgba(0,0,0,.6);color:var(--led);padding:2px 8px;border-radius:4px;pointer-events:none;opacity:0}
+.screen.live .tc{opacity:1}
+.end{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.72);gap:12px;align-content:center;grid-auto-flow:column;z-index:3}
+.screen.done .end{display:grid}
+.errmsg{position:absolute;left:0;right:0;bottom:0;background:rgba(120,20,20,.92);color:#fff;font-size:13px;padding:8px 12px;display:none;z-index:4}
+.mon.err .errmsg{display:block}
+.mon .cap{margin:12px 4px 0;color:#c6d2e6}
+.mon .cap h3{margin:0 0 3px;font-size:18px}.mon .cap p{margin:0;font-size:14px;color:var(--muted-d)}
+.ticketrail{margin-top:22px}
+.tk-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-family:var(--mono);font-size:12px;color:var(--paint);letter-spacing:.1em}
+.laneBar{position:relative;height:10px;background:#0a0f1c;border:1px solid #2a3750;border-radius:5px;margin-bottom:14px}
+.laneBar::before{content:"";position:absolute;inset:4px 0;background:repeating-linear-gradient(90deg,#44546f 0 10px,transparent 10px 20px);height:2px}
+.laneBar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--paint);border-radius:5px;width:0;opacity:.85}
+.laneBar .tick{position:absolute;top:-4px;width:1px;height:16px;background:#6c7d98}
+.tickets{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}
+.tk{flex:0 0 150px;position:relative;scroll-snap-align:start;text-align:left;background:#101a2d;color:#c6d2e6;border:1px solid #2a3750;border-radius:8px;padding:10px 12px 10px 16px;border-left:3px dashed #3b4a66}
+.tk::before,.tk::after{content:"";position:absolute;left:-8px;width:13px;height:13px;border-radius:50%;background:var(--asphalt-2)}
+.tk::before{top:-7px}.tk::after{bottom:-7px}
+.tk .c{font-family:var(--mono);font-size:11px;color:var(--paint)}
+.tk .t{font-family:var(--mono);font-size:11px;color:#7d8da8;float:right}
+.tk b{display:block;font-size:14px;margin:3px 0 1px;color:#fff}
+.tk span.n{font-size:11.5px;line-height:1.35;color:#8b9bb5;display:block}
+.tk.past{opacity:.5;filter:grayscale(.7)}.tk.past .c::after{content:" 출차";color:#7d8da8}
+.tk.on{background:var(--paint);border-color:var(--paint);color:#1a1405;border-left-color:#1a1405}
+.tk.on b,.tk.on .c,.tk.on .t,.tk.on span.n{color:#1a1405}.tk.on .c::after{content:" 입차"}
+.tk:hover:not(.on){border-color:var(--paint)}
+
+/* ── B2 flow ── */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 0 0}
+.flow .step{position:relative;padding:20px 22px;background:#fff;border:1px solid #aeb5c2;border-right:0}
+.flow .step:last-child{border-right:1px solid #aeb5c2}
+.flow .step::after{content:"";position:absolute;right:-13px;top:50%;margin-top:-13px;width:26px;height:26px;background:var(--paint);clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%);z-index:2}
+.flow .step:last-child::after{display:none}
+.flow.v{grid-template-columns:1fr}
+.flow.v .step{border-right:1px solid #aeb5c2;border-bottom:0}
+.flow.v .step:last-child{border-bottom:1px solid #aeb5c2}
+.flow.v .step::after{right:auto;left:34px;top:auto;bottom:-13px;margin:0;transform:rotate(90deg)}
+.flow h4{margin:4px 0 4px;font-size:17px}.flow p{margin:0;font-size:14.5px;color:var(--muted)}
+.shot{border-radius:10px;overflow:hidden;border:1px solid #aeb5c2;box-shadow:0 18px 40px rgba(17,26,43,.16);background:#0b1220}
+.shot img{width:100%;height:auto}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+.cap-s{font-size:12.5px;margin:9px 2px 0;color:var(--muted)}.dark .cap-s{color:var(--muted-d)}
+.leg-st{width:12px;height:20px;border:2px solid;border-radius:2px}
+
+/* ── B3 path ── */
+#b3 .pathdeco{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+#b3 .pathdeco path{fill:none;stroke-linejoin:round}
+.pbase{stroke:#26344f;stroke-width:3;stroke-dasharray:6 10}
+.pdraw{stroke:var(--paint);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1}
+#b3 .wrap{position:relative;z-index:1}
+
+/* ── B4 AI ── */
+.ai{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
+.panel{background:#fff;border:1px solid #aeb5c2;border-radius:10px;padding:20px}
+.panel h4{margin:0 0 4px;font-size:17px}
+.panel .hint{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.cvs{background:#0b1220;border-radius:8px;overflow:hidden}.cvs svg{display:block;width:100%;height:auto}
+.range{width:100%;margin:12px 0 4px;accent-color:#b18900}
+.readout{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:13.5px}
+.pill{font-family:var(--mono);font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill.ok{background:#e0f5e8;color:#136b34}.pill.no{background:#fde2e2;color:#9b1c1c}.pill.mid{background:#fff3c4;color:#6b5200}
+.frames{display:flex;gap:8px;margin:12px 0}
+.frames button{flex:1;aspect-ratio:3/4;border-radius:5px;border:2px solid;background:#fff;font-family:var(--mono);font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1.3}
+.frames button.y{border-color:var(--st-occupied);background:rgba(220,38,38,.1);color:#9b1c1c}
+.frames button.n{border-color:var(--st-empty);background:rgba(22,163,74,.1);color:#136b34}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.metric{background:#fff;border:1px solid #aeb5c2;border-radius:8px;padding:16px 16px 18px;position:relative}
+.metric .v{font-family:var(--mono);font-size:34px;font-weight:800;letter-spacing:-.03em}
+.metric small{display:block;color:var(--muted);font-size:13px}
+.metric .tape{position:absolute;right:10px;top:10px}
+
+/* ── B5 auth ── */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.key{border-radius:14px;padding:20px 20px 18px;color:#fff;position:relative;min-height:190px;display:flex;flex-direction:column;border:2px solid transparent;text-align:left;transition:transform .2s,border-color .2s}
+.key:hover,.key.sel{transform:translateY(-4px);border-color:var(--paint)}
+.key::before{content:"";width:46px;height:34px;border-radius:5px;background:linear-gradient(135deg,#e9d38a,#b88b2a);margin-bottom:auto;opacity:.9}
+.key .rl{font-family:var(--mono);font-weight:800;font-size:19px;margin-top:16px}
+.key .rd{font-size:13.5px;opacity:.88}
+.key .bd{position:absolute;right:14px;top:14px;font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 9px;border-radius:4px;background:rgba(0,0,0,.28)}
+.key.u{background:linear-gradient(135deg,#475569,#2b3548)}.key.t{background:linear-gradient(135deg,#a77d00,#5d4600)}.key.a{background:linear-gradient(135deg,#2459e0,#142a63)}
+.sim{margin-top:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+.chain{display:flex;flex-direction:column;gap:8px}
+.chain div{border:1px dashed #34415c;border-radius:8px;padding:11px 14px;font-size:14px;color:var(--muted-d);position:relative}
+.chain div b{color:#fff}
+.chain div.hit{border-style:solid;border-color:var(--paint);color:#fff;background:rgba(250,204,21,.08)}
+.chain div.stop{border-color:var(--st-alert);background:rgba(249,115,22,.1)}
+.term{background:#03060d;border:1px solid #1f2b42;border-radius:8px;padding:14px 16px;font-family:var(--mono);font-size:13px;color:#b8c7de;min-height:178px}
+.term .l{display:block;margin-bottom:3px}.term .ok{color:var(--led)}.term .er{color:#ff8f6b}.term .dm{color:#6b7c99}
+
+/* ── B6 gallery + arch ── */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gi{position:relative;border:0;padding:0;background:none;text-align:left;color:inherit}
+.gi .fr{border:1px solid #aeb5c2;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;padding:8px 8px 0}
+.gi .fr::after{content:"";display:block;border-bottom:2px dashed #aeb5c2;margin:0 -9px}
+.gi .im{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#0b1220}
+.gi img{width:100%;height:100%;object-fit:cover;object-position:top}
+.gi .cp{font-size:12px;padding:8px 2px 10px;color:var(--muted);line-height:1.4}
+.gi .cp b{font-family:var(--mono);color:#7a5d00;display:block;font-size:12.5px}
+.gi.open{grid-column:1/-1}
+.gi.open .im{aspect-ratio:auto;max-height:78vh;display:flex;justify-content:center}
+.gi.open img{width:auto;max-width:100%;height:auto;max-height:78vh;object-fit:contain}
+.gi:hover .fr{border-color:#b18900}
+.arch{background:var(--asphalt);border:1px solid var(--asph-line);border-radius:12px;padding:10px;margin-top:70px;color:#e7edf8}
+.arch svg{display:block;width:100%;height:auto}
+.arch text{font-family:var(--font)}
+.tbl{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border:1px solid #aeb5c2;font-size:14.5px}
+.tbl th{background:var(--ink);color:#fff;font-size:12.5px;text-align:left;padding:10px 14px;font-family:var(--mono);letter-spacing:.05em}
+.tbl td{padding:12px 14px;border-top:1px solid var(--concrete-line);vertical-align:top}
+.tbl td:first-child{font-weight:800;white-space:nowrap}
+
+/* ── B7 log + status ── */
+.log{border:1px solid #2a3750;border-radius:10px;overflow:hidden}
+.ev{display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:18px;padding:16px 20px;border-top:1px solid #1f2b42;font-size:14px;background:var(--asphalt-3)}
+.ev:first-child{border-top:0}
+.ev .h{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.badge{font-family:var(--mono);font-size:11px;font-weight:800;padding:3px 9px;border-radius:4px}
+.badge.al{background:rgba(249,115,22,.18);color:#ff9a57}.badge.ok{background:rgba(22,163,74,.2);color:#43d77d}
+.ev dt{font-family:var(--mono);font-size:11px;color:#7d8da8;margin-bottom:2px}
+.ev dd{margin:0;color:#c6d2e6}.ev .res dd{color:#6ee09b}
+.ev>div{min-width:0}
+.board3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px}
+.lamp{border:1px solid #2a3750;border-radius:10px;background:var(--asphalt-3);padding:20px 22px}
+.lamp h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:18px;color:#fff}
+.lamp h3 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lamp.g i{background:var(--led);box-shadow:0 0 12px var(--led)}.lamp.y i{background:var(--paint);box-shadow:0 0 12px var(--paint)}.lamp.x i{background:#6b7c99}
+.lamp ul{margin:0;padding-left:18px;color:#b6c4da;font-size:14.5px}.lamp li{margin:4px 0}
+.lamp .sub{font-size:12.5px;color:#7d8da8;margin:-4px 0 10px;font-family:var(--mono)}
+
+/* ── B8 team ── */
+.pass{position:relative;background:#fff;border:1px solid #aeb5c2;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pass .band{background:var(--ink);color:#fff;padding:9px 16px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em}
+.pass .band b{color:var(--paint)}
+.pass .bd{padding:18px 18px 8px;flex:1}
+.av{width:54px;height:54px;border-radius:50%;background:var(--paint);color:#1a1405;font-weight:800;font-size:22px;display:grid;place-items:center;margin-bottom:10px}
+.pass h3{margin:0;font-size:20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pass .tag{font-size:11px;font-family:var(--mono);background:var(--paint);color:#1a1405;padding:2px 8px;border-radius:4px;font-weight:800}
+.pass .role{color:#7a5d00;font-weight:700;font-size:14px;margin:2px 0 10px}
+.pass ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}.pass li{margin:3px 0}
+.pass .ft{border-top:2px dashed #c4cad6;margin:12px 0 0;padding:9px 18px;font-family:var(--mono);font-size:11px;color:#6b7280;display:flex;justify-content:space-between}
+
+/* ── EXIT receipt ── */
+#exit{background:var(--asphalt);color:#fff}
+.rc{position:relative;max-width:760px;margin:0 auto;background:#fbfaf5;color:#1c1c1c;font-family:var(--mono);padding:34px 36px 30px;box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(-.4deg)}
+.rc::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:linear-gradient(135deg,#fbfaf5 25%,transparent 25%) -8px 0,linear-gradient(225deg,#fbfaf5 25%,transparent 25%) -8px 0;background-size:16px 16px}
+.rc h3{text-align:center;margin:0;font-size:22px;letter-spacing:.2em}
+.rc .sub{text-align:center;font-size:12px;color:#666;margin:2px 0 18px}
+.rc hr{border:0;border-top:2px dashed #999;margin:14px 0}
+.rc .row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:13.5px;text-decoration:none;color:inherit;border-bottom:1px dotted #bbb}
+.rc a.row:hover{background:#fff3c4}
+.rc .row span:last-child{white-space:nowrap;color:#555}
+.rc .tot{display:flex;justify-content:space-between;font-weight:800;font-size:16px}
+.rc .bye{text-align:center;font-size:12.5px;margin-top:14px}
+.rc .barc{height:36px;margin:14px auto 0;max-width:300px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 5px,#111 5px 6px,transparent 6px 10px)}
+footer.sf{background:#03060d;color:#7d8da8;font-size:13px;padding:40px 0 90px;border-top:1px solid var(--asph-line);position:relative}
+footer .row{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer p{margin:4px 0;max-width:620px}
+.exitsign{display:inline-flex;align-items:center;gap:10px;background:#0f8f4f;color:#fff;font-family:var(--mono);font-weight:800;padding:9px 16px;border-radius:6px;text-decoration:none;box-shadow:0 0 22px rgba(15,143,79,.55);letter-spacing:.12em}
+.exitsign svg{width:22px;height:22px}
+
+/* ── responsive ── */
+@media(max-width:1279px){
+  .rail{top:auto;bottom:10px;left:12px;right:12px;width:auto;transform:none}
+  .rail ul{display:none}
+  .rail .lane{display:block;position:relative;height:36px;background:rgba(6,10,20,.88);border:1px solid var(--asph-line);border-radius:18px;margin:0}
+  .rail .lane::before{content:"";position:absolute;left:46px;right:50px;top:50%;height:2px;background:repeating-linear-gradient(90deg,#56688a 0 10px,transparent 10px 20px)}
+  .rail .cur{display:block;position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:13px;font-weight:800;color:var(--led)}
+  .rail .car{top:50%;left:calc(46px + (100% - 96px)*var(--p,0));transform:translate(-50%,-50%) rotate(-90deg);transition:left .12s linear}
+  .rail .lane::after{content:"EXIT";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;font-weight:800;color:#2fd081}
+}
+@media(max-width:1023px){
+  nav.menu,header.top .btn.hd{display:none}.burger{display:block}
+  .hero,.wall,.split,.ai,.sim{grid-template-columns:1fr}
+  .g4,.gal,.metrics{grid-template-columns:repeat(2,1fr)}.g3,.cards3,.board3{grid-template-columns:1fr 1fr}
+  .ev{grid-template-columns:1fr 1fr}.ev .h{grid-column:1/-1;flex-direction:row;align-items:center}
+}
+@media(max-width:700px){
+  #b3 .pathdeco{opacity:.3}
+  .wrap{padding:0 18px}section.floor{padding:84px 0 72px}#f1{padding-top:112px}
+  .g2,.g3,.g4,.cards3,.board3,.flow{grid-template-columns:1fr}.metrics,.gal{grid-template-columns:1fr 1fr}
+  .flow .step{border-right:1px solid #aeb5c2;border-bottom:0}.flow .step:last-child{border-bottom:1px solid #aeb5c2}
+  .flow .step::after{right:50%;margin-right:-13px;top:auto;bottom:-13px;margin-top:0;transform:rotate(90deg)}
+  .pillar .no{font-size:62px;padding:8px 12px 4px}.pillar .tt{padding:10px 14px}
+  .ev{grid-template-columns:1fr}.led b{font-size:24px}.rc{padding:26px 20px}
+  .tbl{font-size:13px}.tbl td,.tbl th{padding:9px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.barrier{transform:translateY(-14px) scaleY(.35);opacity:.45}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#f1" aria-label="parkpick 처음으로">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#3a6cf0"/><path d="M11 8h7a5 5 0 010 10h-4v6h-3z M14 11v4h4a2 2 0 000-4z" fill="#fff" fill-rule="evenodd"/></svg>
+      <span>park<b>pick</b></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="주요 메뉴"></nav>
+    <a class="btn y sm hd" href="https://parkpick.netlify.app" target="_blank" rel="noopener" aria-label="Mock 데모 체험">데모 체험</a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><i></i></button>
+  </div>
+  <div id="prog"></div>
+</header>
+<div class="drawer" id="drawer" aria-label="모바일 메뉴"></div>
+
+<aside class="rail" id="rail" aria-label="층 안내">
+  <ul id="railList"></ul>
+  <div class="lane"><span class="cur" id="railCur">1F</span></div>
+  <svg class="car" viewBox="0 0 22 36" aria-hidden="true"><rect x="3" y="2" width="16" height="32" rx="6" fill="#facc15"/><rect x="5.5" y="9" width="11" height="7" rx="2" fill="#1a1405"/><rect x="5.5" y="22" width="11" height="5" rx="2" fill="#1a1405"/></svg>
+</aside>
+
+<main>
+
+<!-- 1F · 진입 램프 -->
+<section class="floor" id="f1">
+  <div class="barrier" aria-hidden="true"></div>
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow">AI PARKING CONTROL · K-AI DATA</div>
+      <h1>CCTV가<br />빈 자리 <em>안내판</em>이<br />됩니다</h1>
+      <p class="sub">주차장에 이미 설치된 CCTV 영상을 AI가 분석해 주차면 점유를 판별하고, 운전자에게는 빈 자리 유도를, 운영자에게는 관제와 운영 리포트를 제공하는 B2B 주차관제·유도 플랫폼입니다.</p>
+      <div class="chips" id="teamChips"></div>
+      <div class="btns">
+        <a class="btn y" href="#b1" data-play="full" aria-label="10분 발표 시연 영상 보기">▶ 10분 영상 보기</a>
+        <a class="btn g" href="https://parkpick.netlify.app" target="_blank" rel="noopener">Mock 데모</a>
+        <a class="btn g" href="https://github.com/fsclass-n/parkpick" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="board" aria-label="입구 전광판과 미니 도면">
+      <div class="hd"><span>◆ PARKING GUIDANCE · B1</span><span class="live" id="liveTag">● LIVE</span></div>
+      <div class="led" aria-live="polite">
+        <div><small>B1 빈 자리</small><b id="ledEmpty">--<i>/48</i></b></div>
+        <div><small>EV 충전</small><b id="ledEv">-</b></div>
+        <div><small>장애인</small><b id="ledDis">-</b></div>
+      </div>
+      <div class="mapbox"><svg id="miniMap" viewBox="0 0 960 580" role="img" aria-label="B1층 주차면 48면 미니 도면"></svg></div>
+      <div class="mapbar">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn y sm" id="findBtn" aria-label="입구에서 가장 가까운 빈 자리 찾기">빈 자리 찾기</button>
+          <button class="btn g sm" id="simBtn" aria-label="시뮬레이션 재생 또는 정지">시뮬레이션 정지</button>
+        </div>
+        <span class="note">페이지 내 시각화 · 실제 데이터 아님</span>
+      </div>
+      <div class="mapmsg" id="mapMsg" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- B1 · CCTV 모니터 월 -->
+<section class="floor dark" id="b1">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B1</div><div class="tt"><span>VIDEO · CCTV MONITOR WALL</span><h2>시연 영상 — 모니터 두 대</h2></div></div>
+    <p class="lead rv">문제 정의부터 아키텍처, 실제 화면 시연, 테스트 관리자 읽기 전용 시연, 회고까지. 썸네일을 누르면 같은 자리에서 재생되고, 아래 주차권을 누르면 해당 장면부터 재생됩니다.</p>
+    <div class="wall rv" id="wall"></div>
+    <div class="ticketrail rv">
+      <div class="tk-head"><span>▼ 본편 챕터 — 주차권을 누르면 그 시점부터 재생</span><span id="tkNow">--:-- / 10:00</span></div>
+      <div class="laneBar" id="laneBar"><div class="fill" id="laneFill"></div></div>
+      <div class="tickets" id="tickets"></div>
+    </div>
+  </div>
+</section>
+
+<!-- B2 · 실시간 관제 -->
+<section class="floor light" id="b2">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B2</div><div class="tt"><span>REAL-TIME CONTROL</span><h2>실시간 관제 — 바뀐 면만 보냅니다</h2></div></div>
+    <p class="lead rv">층·구역·주차면 도면에 6가지 상태를 색으로 표시합니다. AI는 바뀐 결과만 서버로 보내고, 서버는 저장한 뒤 WebSocket으로 모든 화면에 바로 알립니다.</p>
+    <div class="split">
+      <div>
+        <div class="flow v rv">
+          <div class="step"><span class="code">B2-A01</span><h4>CCTV 프레임 → AI 탐지</h4><p>차량·보행자·이륜차를 탐지·추적하고 주차면 영역과 겹치는 비율로 점유를 판단합니다.</p></div>
+          <div class="step"><span class="code">B2-A02</span><h4>바뀐 면만 서버로 전송</h4><p>수집 API <code class="mono">/api/ingest</code>가 상태를 저장합니다. 5프레임 다수결로 깜빡임을 줄입니다.</p></div>
+          <div class="step"><span class="code">B2-A03</span><h4>WebSocket으로 전 화면 반영</h4><p><code class="mono">/ws/live</code>로 푸시되어 새로고침 없이 도면과 전광판이 바뀝니다.</p></div>
+        </div>
+        <ul class="legend rv" id="legend"></ul>
+        <button class="watch" data-play="full" data-t="240">▶ 영상에서 보기 04:00</button>
+      </div>
+      <figure class="rv" style="margin:0"><div class="shot"><img src="docs/site/images/monitor.jpg" width="1100" height="1250" loading="lazy" alt="실시간 관제 화면 — 도면, 이벤트 관제, 영상 분석 뷰" /></div><figcaption class="cap-s">실시간 관제 · Netlify Mock 데모 화면 · 가상 데이터</figcaption></figure>
+    </div>
+    <div class="sep" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- B3 · 유도 / 내 차 찾기 -->
+<section class="floor dark" id="b3">
+  <svg class="pathdeco" id="pathDeco" viewBox="0 0 1000 1000" aria-hidden="true">
+    <path class="pbase" d="M30 0 V190 H300 V520 H110 V1000"/>
+    <path class="pdraw" id="pathDraw" pathLength="1" d="M30 0 V190 H300 V520 H110 V1000"/>
+  </svg>
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B3</div><div class="tt"><span>GUIDANCE · FIND MY CAR</span><h2>유도 · 내 차 찾기</h2></div></div>
+    <p class="lead rv">입구에서 가장 가까운 빈 자리까지 길을 안내하고, 그 자리가 차면 서버가 다시 추천합니다. 번호판 인식 결과로 내 차 위치와 주차 시간, 걸어가는 길을 보여줍니다.</p>
+    <div class="grid g2">
+      <figure class="rv" style="margin:0"><div class="shot" style="border-color:#34415c"><img src="docs/site/images/guide.jpg" width="1100" height="1250" loading="lazy" alt="주차 유도 화면 — 조건 선택과 추천 경로" /></div><figcaption class="cap-s">주차 유도 · EV·층 조건 → 가장 가까운 빈 자리 + 경로</figcaption><button class="watch" data-play="full" data-t="305">▶ 영상에서 보기 05:05</button></figure>
+      <figure class="rv" style="margin:0"><div class="shot" style="border-color:#34415c"><img src="docs/site/images/findcar.jpg" width="1100" height="1250" loading="lazy" alt="내 차 찾기 화면 — 위치와 주차 시간" /></div><figcaption class="cap-s">내 차 찾기 · 위치·주차 시간·도보 경로</figcaption><button class="watch" data-play="full" data-t="335">▶ 영상에서 보기 05:35</button></figure>
+    </div>
+  </div>
+</section>
+
+<!-- B4 · AI -->
+<section class="floor light" id="b4">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B4</div><div class="tt"><span>AI OCCUPANCY</span><h2>AI 점유 판별 — 겹침 + 다수결</h2></div></div>
+    <p class="lead rv">주차면 ROI와 차량 박스가 겹치는 비율이 0.35 이상이거나 ROI 중심점이 포함되면 점유 후보, 최근 5프레임의 다수결로 확정합니다. 지나가는 차 때문에 생기는 깜빡임을 줄이는 방식입니다. 아래에서 직접 조작해 보세요.</p>
+    <div class="ai">
+      <div class="panel rv">
+        <h4>① ROI 겹침 비율</h4>
+        <p class="hint">슬라이더로 차량 박스를 움직이면 주차면(노랑)과 겹치는 비율이 계산됩니다.</p>
+        <div class="cvs"><svg viewBox="0 0 480 260" role="img" aria-label="주차면 ROI와 차량 박스 겹침 데모">
+          <defs><pattern id="gr" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#17233a"/></pattern></defs>
+          <rect width="480" height="260" fill="url(#gr)"/>
+          <rect id="roi" x="160" y="25" width="160" height="210" fill="rgba(250,204,21,.12)" stroke="#facc15" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="166" y="47" fill="#facc15" font-size="13" font-family="JetBrains Mono,monospace" font-weight="700">ROI B1-C05</text>
+          <rect id="carBox" x="20" y="40" width="150" height="180" rx="12" fill="rgba(220,38,38,.35)" stroke="#16a34a" stroke-width="3"/>
+          <text id="carTag" x="26" y="34" fill="#34f5a1" font-size="13" font-family="JetBrains Mono,monospace" font-weight="700">car #12 0.95</text>
+        </svg></div>
+        <input class="range" id="slide" type="range" min="0" max="330" value="20" aria-label="차량 박스 위치" />
+        <div class="readout"><span>겹침 <b id="cov">0.00</b> (기준 0.35)</span><span class="pill no" id="covPill">후보 아님</span></div>
+      </div>
+      <div class="panel rv">
+        <h4>② 최근 5프레임 다수결</h4>
+        <p class="hint">프레임을 눌러 뒤집거나, 위 판정을 새 프레임으로 기록해 보세요. 3프레임 이상이 점유면 확정합니다.</p>
+        <div class="frames" id="frames"></div>
+        <div class="readout"><span id="vote">3/5</span><span class="pill ok" id="votePill">점유 확정</span></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn y sm" id="pushFrame">현재 판정을 프레임으로 기록</button><button class="btn sm" id="resetFrames" style="background:#e5e7eb;color:#111a2b">초기화</button></div>
+        <p class="hint" style="margin:14px 0 0">설명용 시각화입니다. 실제 파이프라인은 <code class="mono">ai/occupancy.py</code>의 규칙을 따릅니다.</p>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:34px">
+      <figure class="rv" style="margin:0"><div class="shot"><img src="docs/site/images/monitor-cctv.jpg" width="1440" height="900" loading="lazy" alt="CCTV 영상 분석 뷰 — 탐지 박스와 추적 ID" /></div><figcaption class="cap-s">영상 분석 뷰 · 탐지 박스·추적 ID · 번호판 가림 · 가상 데이터</figcaption><button class="watch" data-play="full" data-t="280">▶ 영상에서 보기 04:40</button></figure>
+      <div class="rv"><div class="stall" style="margin-bottom:18px"><span class="code">MODEL</span><h3>학습 전 샘플 지표</h3><p>실데이터로 모델을 아직 학습하지 못해 아래 지표는 <b>샘플</b>입니다. 학습이 끝나면 같은 자리에 실측값을 표시합니다 (본편 06:53에서 직접 밝힌 내용).</p></div>
+        <div class="stall"><span class="code">PIPELINE</span><h3>번호판은 가려서 보여줍니다</h3><p>OCR 결과는 화면에서 마스킹되고, 테스트 관리자 화면의 회원 이메일도 가려서 표시됩니다.</p></div></div>
+    </div>
+    <div class="metrics" id="metrics"></div>
+  </div>
+</section>
+
+<!-- B5 · 권한 -->
+<section class="floor dark" id="b5">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B5</div><div class="tt"><span>ACCESS CONTROL</span><h2>권한 · 이중 방어</h2></div></div>
+    <p class="lead rv">테스트 관리자 차단을 버튼 숨기기로 끝내지 않았습니다. 화면에서 한 번, 서버 공통 관문(미들웨어)에서 쓰기 요청을 한 번 더 막습니다. 카드를 눌러 <b>권한 변경 시도</b>를 비교해 보세요.</p>
+    <div class="cards3 rv" id="roles"></div>
+    <div class="sim rv">
+      <div class="chain" id="chain"></div>
+      <div class="term" id="term" role="status" aria-live="polite"></div>
+    </div>
+    <p class="cap-s" style="margin-top:10px">설명용 시뮬레이션입니다 · 실제 응답 코드는 <code class="mono">backend/app/middleware.py</code>의 <code class="mono">READ_ONLY</code> 403</p>
+    <div class="grid g2" style="margin-top:34px">
+      <figure class="rv" style="margin:0"><div class="shot" style="border-color:#34415c"><img src="docs/site/images/admin-users.jpg" width="1440" height="900" loading="lazy" alt="회원 관리 화면 — 이메일 마스킹과 권한 변경 차단" /></div><figcaption class="cap-s">회원 관리 · 이메일 마스킹 · 권한 변경 차단 · 가상 데이터</figcaption><button class="watch" data-play="full" data-t="390">▶ 영상에서 보기 06:30</button></figure>
+      <figure class="rv" style="margin:0"><div class="shot" style="border-color:#34415c"><img src="docs/site/images/reports.jpg" width="1440" height="900" loading="lazy" alt="운영 리포트 화면" /></div><figcaption class="cap-s">운영 지표·리포트 · 7일치 가상 기록 · Gemini 실패 시 템플릿 대체</figcaption><button class="watch" data-play="full" data-t="360">▶ 영상에서 보기 06:00</button></figure>
+    </div>
+  </div>
+</section>
+
+<!-- B6 · 갤러리 + 아키텍처 -->
+<section class="floor light" id="b6">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B6</div><div class="tt"><span>GALLERY · ARCHITECTURE</span><h2>주차면 갤러리와 시스템 구조</h2></div></div>
+    <p class="lead rv">화면을 누르면 그 자리에서 넓어집니다. 모든 화면은 Netlify Mock 데모에서 캡처한 실제 화면이며 데이터는 가상입니다.</p>
+    <div class="gal" id="gal"></div>
+    <div class="arch rv" id="arch" role="img" aria-label="시스템 아키텍처 다이어그램"></div>
+    <button class="watch" data-play="full" data-t="36">▶ 영상에서 보기 00:36</button>
+    <table class="tbl rv"><thead><tr><th>기술</th><th>왜 선택했나</th><th>대안 대비</th></tr></thead><tbody id="why"></tbody></table>
+  </div>
+</section>
+
+<!-- B7 · 트러블슈팅 + 정직 보드 -->
+<section class="floor dark" id="b7">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B7</div><div class="tt"><span>EVENT LOG · STATUS</span><h2>이상 이벤트 로그와 운영 상태</h2></div></div>
+    <p class="lead rv">개발 중 실제로 만난 문제를 관제 이벤트 로그처럼 기록했습니다. 그 아래에는 무엇이 실제로 동작하고 무엇이 아직 아닌지 구분해 두었습니다.</p>
+    <div class="log rv" id="log"></div>
+    <div class="board3 rv" id="status"></div>
+    <button class="watch" data-play="full" data-t="540">▶ 회고 영상 보기 09:00</button>
+  </div>
+</section>
+
+<!-- B8 · 팀 -->
+<section class="floor light" id="b8">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no">B8</div><div class="tt"><span>TEAM · 3조</span><h2>정기권 4장 — 파크픽 팀</h2></div></div>
+    <div class="grid g4" id="team"></div>
+  </div>
+</section>
+
+<!-- EXIT -->
+<section class="floor" id="exit">
+  <div class="wrap">
+    <div class="pillar rv"><div class="no" style="color:#2fd081;border-color:#2fd081">EXIT</div><div class="tt" style="border-color:#2fd081;background:rgba(47,208,129,.08)"><span style="color:#2fd081">SETTLEMENT · RESOURCES</span><h2>정산소 — 자료를 가져가세요</h2></div></div>
+    <div class="rc rv">
+      <h3>PARKPICK</h3><div class="sub">PARKING RECEIPT · 2026</div>
+      <div id="rcRows"></div>
+      <hr />
+      <div class="tot"><span>주차 요금</span><span>0원</span></div>
+      <div class="bye">시청해 주셔서 감사합니다 · 안녕히 가세요</div>
+      <div class="barc" aria-hidden="true"></div>
+    </div>
+    <noscript><p style="color:#fff;margin-top:30px">JavaScript가 꺼져 있습니다. <a href="https://github.com/fsclass-n/parkpick">GitHub 저장소</a> · <a href="docs/video/parkpick_final.mp4">10분 본편</a> · <a href="docs/video/parkpick_highlight_3min.mp4">3분 하이라이트</a> · <a href="https://parkpick.onrender.com">운영 서비스</a></p></noscript>
+  </div>
+</section>
+</main>
+
+<footer class="sf">
+  <div class="wrap row">
+    <div>
+      <a class="logo" href="#f1" style="color:#fff"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#3a6cf0"/><path d="M11 8h7a5 5 0 010 10h-4v6h-3z M14 11v4h4a2 2 0 000-4z" fill="#fff" fill-rule="evenodd"/></svg><span>park<b>pick</b></span></a>
+      <p>© 2026 parkpick 3조 · 박미금(조장) · 홍기흥(발표) · 김모란 · 이오리</p>
+      <p>데이터 출처: AI Hub 주차 관련 이동체 인지 영상 · 공공데이터포털. 화면의 수치와 기록은 가상 샘플 데이터이며, 영상 내레이션은 합성 음성(ko-KR-HyunsuMultilingualNeural)입니다.</p>
+    </div>
+    <a class="exitsign" href="#f1" aria-label="맨 위로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg>EXIT</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var GH='https://github.com/fsclass-n/parkpick';
+
+/* ── 데이터 ── */
+var FLOORS=[
+ {id:'f1',code:'1F',label:'입구',menu:'',m:''},
+ {id:'b1',code:'B1',label:'영상',menu:'영상'},
+ {id:'b2',code:'B2',label:'관제',menu:'관제'},
+ {id:'b3',code:'B3',label:'유도',menu:'유도'},
+ {id:'b4',code:'B4',label:'AI',menu:'AI'},
+ {id:'b5',code:'B5',label:'권한',menu:'권한'},
+ {id:'b6',code:'B6',label:'구조',menu:'기술'},
+ {id:'b7',code:'B7',label:'이슈',menu:''},
+ {id:'b8',code:'B8',label:'팀',menu:'팀'},
+ {id:'exit',code:'EXIT',label:'자료',menu:'자료'}
+];
+var VIDEOS=[
+ {id:'full',cam:'CAM-01',title:'10분 발표·시연 본편',desc:'PPT 발표(문제·아키텍처·AI·권한·CI/CD) → Mock 데모 시연(일반 사용자 · 테스트 관리자) → 실제 서버 → 회고',
+  src:'docs/video/parkpick_final.mp4',poster:'docs/video/video-thumbnail.png',track:'docs/video/parkpick_final.vtt',duration:'10:00',len:600,gh:'parkpick_final.mp4',
+  chapters:[
+   {t:0,code:'P-01',label:'문제 정의',note:'센서 대신 이미 있는 CCTV'},
+   {t:36,code:'P-02',label:'아키텍처',note:'바뀐 결과만 전송 · WebSocket'},
+   {t:64,code:'P-03',label:'AI · 데이터',note:'5프레임 다수결 · pandas · 리포트'},
+   {t:90,code:'P-04',label:'권한 설계',note:'테스트 관리자 읽기 전용'},
+   {t:134,code:'P-05',label:'CI/CD · 트러블슈팅',note:'테스트 통과 후 배포'},
+   {t:180,code:'D-01',label:'데모 · 전광판',note:'티커 · 층별 빈 자리'},
+   {t:240,code:'D-02',label:'실시간 관제',note:'초록 빈 자리 · 빨강 점유'},
+   {t:280,code:'D-03',label:'CCTV AI 재현',note:'추적 ID · 번호판 가림'},
+   {t:305,code:'D-04',label:'주차 유도',note:'EV · B2 조건 → 경로'},
+   {t:335,code:'D-05',label:'내 차 찾기',note:'위치 · 주차 시간 · 도보 경로'},
+   {t:360,code:'D-06',label:'운영 지표',note:'7일치 가상 기록'},
+   {t:375,code:'D-07',label:'권한 차단',note:'/admin → 메인 복귀'},
+   {t:390,code:'D-08',label:'테스트 관리자',note:'읽기 전용 · 마스킹 · 차단'},
+   {t:470,code:'D-09',label:'이벤트 · 리포트',note:'처리 버튼 차단 · 감사 로그'},
+   {t:505,code:'S-01',label:'실제 서버',note:'Swagger · 자동 테스트'},
+   {t:540,code:'R-01',label:'회고 · 다음 단계',note:'샘플 지표 · 학습 · 확장'}]},
+ {id:'highlight',cam:'CAM-02',title:'3분 하이라이트',desc:'전광판 · 실시간 관제 · CCTV AI · 주차 유도 · 권한 차단',
+  src:'docs/video/parkpick_highlight_3min.mp4',poster:'docs/video/highlight-thumbnail.png',track:'docs/video/parkpick_highlight_3min.vtt',duration:'3:00',len:180,gh:'parkpick_highlight_3min.mp4'}
+];
+var TEAM=[
+ {n:'박미금',init:'박',role:'조장 · PM · Frontend · UI/UX',tag:'조장',code:'B1-A01',items:['공통 레이아웃·로그인·주차면 맵·관제 대시보드','‘관제실 × 노면 표시’ UI 개편','산출물 · 발표자료 구성']},
+ {n:'홍기흥',init:'홍',role:'Backend · Infra · 발표',tag:'발표',code:'B1-A02',items:['FastAPI · 수집 API · WebSocket','권한 미들웨어(테스트 관리자 쓰기 403)','Docker · Render · Netlify · GitHub Actions','영상 원고 · 발표']},
+ {n:'김모란',init:'김',role:'AI 모델링 (Computer Vision)',tag:'',code:'B1-A03',items:['AI Hub 라벨 → YOLO 변환','ROI 점유 판별 · 5프레임 다수결','번호판 OCR · 마스킹 · 추론 파이프라인']},
+ {n:'이오리',init:'이',role:'데이터 분석 · 문서화',tag:'',code:'B1-A04',items:['pandas 혼잡도 통계(행렬 비교)','Gemini 리포트 프롬프트 + 템플릿 대체','산출물 · 진행일지 · 발표자료']}
+];
+var STATES=[['빈 자리','#16a34a'],['점유','#dc2626'],['장애인 전용','#2563eb'],['전기차 충전','#06b6d4'],['예약·임시','#eab308'],['이상 이벤트','#f97316']];
+var METRICS=[['mAP50','0.912'],['mAP50-95','0.684'],['Precision','0.903'],['Recall','0.871']];
+var ROLES=[
+ {k:'u',role:'USER',badge:'일반 사용자',desc:'관제·유도·내 차 찾기 조회. 관리자 주소로 들어가면 메인으로 돌려보냅니다.'},
+ {k:'t',role:'TEST_ADMIN',badge:'READ ONLY',desc:'관리자 화면을 읽기 전용으로 체험. 이메일 마스킹, 모든 쓰기 요청은 서버가 403으로 차단합니다.'},
+ {k:'a',role:'ADMIN',badge:'KEY ONLY',desc:'실제 관리자. 환경 변수 보안 키로만 진입하며 변경은 누가·무엇을·언제 감사 로그에 남깁니다.'}
+];
+var SIM={
+ u:{steps:[1,0,0],lines:[['dm','$ GET /admin'],['er','→ 접근 불가: 관리자 권한이 필요합니다'],['ok','→ 메인(/)으로 돌려보냄 · 메뉴에도 관리자 항목 없음']]},
+ t:{steps:[1,1,0],lines:[['dm','$ PATCH /api/admin/users/…/role  (버튼 비활성을 우회한 직접 호출)'],['er','← 403 {"detail":"테스트 관리자 계정은 읽기 전용입니다.","code":"READ_ONLY"}'],['ok','→ 미들웨어가 쓰기 요청을 공통 관문에서 일괄 차단']]},
+ a:{steps:[1,1,1],lines:[['dm','$ PATCH /api/admin/users/…/role  (보안 키로 로그인)'],['ok','← 200 변경 완료'],['ok','→ audit_logs에 누가 · 무엇을 · 언제 기록']]}
+};
+var CHAIN=['화면: 권한에 따라 메뉴·버튼 노출/비활성','서버 미들웨어: test_admin 쓰기 요청 403 (최종 방어선)','감사 로그: 실제 관리자 변경 기록'];
+var GALLERY=[
+ ['main','메인(홈) 화면'],['monitor','실시간 관제 · 이벤트 · 영상 분석 뷰'],['guide','주차 유도'],['findcar','내 차 찾기'],
+ ['monitor-cctv','CCTV 영상 분석 뷰'],['reports','운영 리포트'],['admin','관리자 대시보드'],['admin-users','회원 관리 · 마스킹'],
+ ['admin-settings','AI 모델 설정'],['mobile-drawer','모바일 메뉴 드로어']
+];
+var WHY=[
+ ['FastAPI','REST와 WebSocket을 한 서버에서 제공하고, Pydantic으로 요청을 검증하며 /docs 문서가 자동 생성됩니다.','수집 API·실시간 푸시·관리자 API를 한 프로세스로 구성'],
+ ['TiDB Cloud','MySQL 호환 운영 DB로 재배포해도 데이터가 사라지지 않습니다. DATABASE_URL 하나로 로컬 SQLite와 전환합니다.','Render 무료 인스턴스의 로컬 파일 DB는 재배포 시 초기화'],
+ ['WebSocket','AI가 보낸 바뀐 점유 상태만 접속한 모든 화면에 즉시 푸시합니다.','주기적 폴링 없이 새로고침 없는 갱신'],
+ ['Render + Netlify + Actions','Git 연동 자동 배포. 테스트가 통과(checksPass)해야 바뀐 서비스만 배포되고 Deploy Hook은 쓰지 않습니다.','수동 배포·훅 관리 부담 제거']
+];
+var LOGS=[
+ ['페이지 이동 시 화면이 하얗게 변함','최신 Chromium의 window.scrollTo가 Promise를 반환 → useEffect 클린업 오류','useEffect 콜백은 값을 반환하지 않도록 블록 {}으로 작성','백화 현상 해소 · 팀 규칙(AGENTS.md)으로 기록'],
+ ['Docker 빌드 실패가 반복됨','설정 수정만으로는 해결되지 않음 — 빌드 구성이 서비스 단위와 맞지 않았음','requirements·Dockerfile을 backend/로 옮겨 백엔드를 독립 배포 단위로 분리','백엔드가 독립적으로 빌드·배포'],
+ ['Render API가 응답하지 않는 것처럼 보임','무료 플랜 기동 지연으로 응답이 늦거나 없는 것처럼 보임','/health · /healthz · HEAD /api/health 별칭 추가','세 경로 어느 쪽으로도 기동 상태 확인 가능'],
+ ['Windows에서 pip 설치 실패','pip 24가 requirements.txt를 cp949로 읽음','첫 줄에 utf-8 코딩 헤더를 유지','설치 정상 · 작업 가이드에 규칙화'],
+ ['초기 번들이 커서 경고가 뜸','모든 화면을 한 번에 불러옴','관제·리포트·관리자 라우트를 필요할 때 불러오도록 분할','초기 로딩 청크 분할']
+];
+var STATUS=[
+ {c:'g',t:'가동 중',sub:'LIVE · 코드·배포로 확인',l:['실시간 관제 · 유도 · 내 차 찾기','3중 권한 + 서버 미들웨어 403','FastAPI 44개 API 라우트 · 테이블 9개','CI & Deploy(테스트 → 자동 배포)','Mock 데모 · 운영 서비스 · API 문서','백엔드 pytest 13 · AI pytest 5 통과']},
+ {c:'y',t:'샘플',sub:'SAMPLE · 가상 데이터',l:['AI 지표(mAP50 0.912 등) — 학습 전 샘플','운영 통계 — 7일치 가상 기록','화면 속 입출차 — 3초 시뮬레이터','영상 내레이션 — 합성 음성']},
+ {c:'x',t:'연동 예정',sub:'PLANNED · 미구현/미검증',l:['실데이터 학습 후 정확도 검증','1초 이내 지연 검증 (미측정)','공공데이터포털 공영주차장 API','OAuth · Gemini 실연동 (키 필요)','WebSocket 다중 서버 확장']}
+];
+var DOCS=[
+ ['발표자료 PPTX (16장)',GH+'/blob/main/docs/'+encodeURI('프로젝트_발표자료.pptx'),'PPTX'],
+ ['산출물 문서 (md 8종)',GH+'/tree/main/docs/'+encodeURI('산출물'),'DIR'],
+ ['산출물 hwpx 5종',GH+'/tree/main/docs/'+encodeURI('산출물'),'HWPX'],
+ ['PDF 모음 (19개)',GH+'/tree/main/docs/pdf','PDF'],
+ ['진행일지',GH+'/blob/main/docs/'+encodeURI('프로젝트_진행일지/진행일지.md'),'MD'],
+ ['API 문서 (Swagger)','https://parkpick-api.onrender.com/docs','API'],
+ ['GitHub 저장소',GH,'GIT'],
+ ['Mock 데모 (Netlify)','https://parkpick.netlify.app','DEMO'],
+ ['운영 서비스 (Render)','https://parkpick.onrender.com','LIVE']
+];
+
+/* ── 헤더 / 드로어 / 층 레일 ── */
+$('#menu').innerHTML=FLOORS.filter(function(f){return f.menu}).map(function(f){return '<a href="#'+f.id+'"><small>'+f.code+'</small>'+f.menu+'</a>'}).join('');
+$('#drawer').innerHTML=FLOORS.filter(function(f){return f.menu}).map(function(f){return '<a href="#'+f.id+'"><span>'+f.menu+'</span><small>'+f.code+'</small></a>'}).join('')+'<a href="https://parkpick.netlify.app" target="_blank" rel="noopener"><span>데모 체험</span><small>↗</small></a>';
+var burger=$('#burger'),drawer=$('#drawer');
+function setDrawer(o){drawer.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')}
+burger.addEventListener('click',function(){setDrawer(!drawer.classList.contains('open'))});
+drawer.addEventListener('click',function(e){if(e.target.closest('a'))setDrawer(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setDrawer(false)});
+$('#railList').innerHTML=FLOORS.map(function(f){return '<li data-f="'+f.id+'"><a href="#'+f.id+'">'+f.code+'<small>'+f.label+'</small></a></li>'}).join('');
+var railCar=$('#rail .car');
+$('#rail').appendChild(railCar);
+$('#teamChips').innerHTML=TEAM.map(function(t){return '<span class="chip"><b>'+t.n+'</b>'+t.role.split(' · ')[0]+'</span>'}).join('');
+
+/* ── 스크롤: 진행률 · 현재 층 · 경로 그리기 · reveal ── */
+var secs=FLOORS.map(function(f){return $('#'+f.id)}),lis=$$('#railList li'),ticking=false;
+function buildPath(){
+  var sec=$('#b3'),W=sec.offsetWidth,H=sec.offsetHeight,m=W<700?14:30;
+  var d='M'+m+' 0 V'+Math.round(H*.19)+' H'+Math.round(W*(W<700?.2:.3))+' V'+Math.round(H*.52)+' H'+(m+80)+' V'+H;
+  $('#pathDeco').setAttribute('viewBox','0 0 '+W+' '+H);
+  $$('#pathDeco path').forEach(function(p){p.setAttribute('d',d)});
+}
+function onScroll(){
+  ticking=false;
+  var h=document.documentElement,max=h.scrollHeight-innerHeight,y=scrollY,p=max>0?Math.min(1,Math.max(0,y/max)):0;
+  $('#prog').style.width=(p*100)+'%';
+  var rail=$('#rail');rail.style.setProperty('--p',p);
+  var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=innerHeight*.45)cur=i});
+  lis.forEach(function(li,i){li.classList.toggle('on',i===cur)});
+  $('#railCur').textContent=FLOORS[cur].code;
+  var r=$('#b3').getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/(r.height*.8)));
+  $('#pathDraw').style.strokeDashoffset=1-q;
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',function(){buildPath();onScroll()});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+function observeRv(){$$('.rv:not(.in)').forEach(function(el){io.observe(el)})}
+
+/* ── 영상 플레이어 ── */
+function fmt(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=function(n){return String(n).padStart(2,'0')};return (h?p(h)+':':'')+p(m)+':'+p(x)}
+$('#wall').innerHTML=VIDEOS.map(function(v){
+  return '<div class="mon" id="mon-'+v.id+'" tabindex="-1"><div class="bar"><span>'+v.cam+'</span><span class="rec">REC</span></div>'+
+  '<div class="screen" tabindex="0" aria-label="'+v.title+' 플레이어"><img class="poster" src="'+v.poster+'" alt="'+v.title+' 썸네일" loading="lazy" />'+
+  '<button class="playbtn" aria-label="'+v.title+' 재생"><span>▶</span></button><span class="dur">'+v.duration+'</span><span class="tc">00:00</span>'+
+  '<div class="end"><button class="btn y sm" data-act="replay">다시 보기</button><button class="btn g sm" data-act="thumb">썸네일로</button></div></div>'+
+  '<div class="errmsg">영상을 불러오지 못했습니다 · <a style="color:#fff" href="'+GH+'/blob/main/docs/video/'+v.gh+'" target="_blank" rel="noopener">GitHub에서 보기</a></div>'+
+  '<div class="cap"><h3>'+v.title+'</h3><p>'+v.desc+'</p></div></div>'}).join('');
+var full=VIDEOS[0];
+$('#tickets').innerHTML=full.chapters.map(function(c,i){return '<button class="tk" data-i="'+i+'" title="'+c.note+'" aria-label="'+c.label+' '+fmt(c.t)+'부터 재생"><span class="t">'+fmt(c.t)+'</span><span class="c">'+c.code+'</span><b>'+c.label+'</b><span class="n">'+c.note+'</span></button>'}).join('');
+$('#laneBar').insertAdjacentHTML('beforeend',full.chapters.map(function(c){return '<i class="tick" style="left:'+(c.t/full.len*100)+'%"></i>'}).join(''));
+var tkEls=$$('#tickets .tk');
+function getVideo(id){return $('#mon-'+id+' video')}
+function pauseOthers(id){VIDEOS.forEach(function(v){if(v.id!==id){var el=getVideo(v.id);if(el&&!el.paused)el.pause()}})}
+function updateChapters(t){
+  var idx=-1;full.chapters.forEach(function(c,i){if(t>=c.t)idx=i});
+  tkEls.forEach(function(el,i){el.classList.toggle('on',i===idx);el.classList.toggle('past',i<idx)});
+  $('#laneFill').style.width=Math.min(100,t/full.len*100)+'%';
+  $('#tkNow').textContent=fmt(t)+' / 10:00';
+  if(idx>=0&&!ticketHover){var el=tkEls[idx],box=el.parentNode;if(el.offsetLeft<box.scrollLeft||el.offsetLeft+el.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollTo({left:el.offsetLeft-12,behavior:REDUCED?'auto':'smooth'})}
+}
+var ticketHover=false;$('#tickets').addEventListener('pointerenter',function(){ticketHover=true});$('#tickets').addEventListener('pointerleave',function(){ticketHover=false});
+function mount(id){
+  var v=VIDEOS.filter(function(x){return x.id===id})[0],mon=$('#mon-'+id),screen=$('.screen',mon),el=$('video',screen);
+  if(el)return el;
+  el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='auto';el.poster=v.poster;el.setAttribute('aria-label',v.title);
+  el.src=v.src;
+  var tr=document.createElement('track');tr.kind='subtitles';tr.srclang='ko';tr.label='한국어';tr.src=v.track;tr.default=true;el.appendChild(tr);
+  el.addEventListener('play',function(){screen.classList.remove('done');pauseOthers(id)});
+  el.addEventListener('timeupdate',function(){$('.tc',screen).textContent=fmt(el.currentTime);if(id==='full')updateChapters(el.currentTime)});
+  el.addEventListener('ended',function(){screen.classList.add('done')});
+  el.addEventListener('error',function(){unmount(id);mon.classList.add('err')});
+  screen.appendChild(el);requestAnimationFrame(function(){screen.classList.add('live')});
+  mon.classList.remove('err');
+  return el;
+}
+function unmount(id){
+  var mon=$('#mon-'+id),screen=$('.screen',mon),el=$('video',screen);
+  if(el){el.pause();el.removeAttribute('src');el.load();el.remove()}
+  screen.classList.remove('live','done');
+  if(id==='full'){updateChapters(0);tkEls.forEach(function(e){e.classList.remove('on','past')});$('#tkNow').textContent='--:-- / 10:00'}
+}
+function playAt(id,t,noScroll){
+  var el=mount(id),go=function(){if(t!=null)el.currentTime=t;var p=el.play();if(p&&p.catch)p.catch(function(){})};
+  if(el.readyState>=1)go();else el.addEventListener('loadedmetadata',go,{once:true});
+  if(!noScroll)$('#mon-'+id).scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+}
+VIDEOS.forEach(function(v){
+  var mon=$('#mon-'+v.id),screen=$('.screen',mon);
+  $('.playbtn',screen).addEventListener('click',function(){playAt(v.id,null,true)});
+  screen.addEventListener('click',function(e){var a=e.target.closest('[data-act]');if(!a)return;if(a.dataset.act==='replay')playAt(v.id,0,true);else unmount(v.id)});
+  mon.addEventListener('keydown',function(e){
+    var el=$('video',screen),k=e.key.toLowerCase(),nat=e.target.tagName==='VIDEO';
+    if(!el&&(k===' '||k==='enter')&&e.target===screen){e.preventDefault();playAt(v.id,null,true);return}
+    if(!el)return;
+    if(k==='f'){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen();else (screen.requestFullscreen||el.requestFullscreen).call(screen)}
+    else if(k==='c'){e.preventDefault();var t=el.textTracks[0];if(t)t.mode=t.mode==='showing'?'hidden':'showing'}
+    else if(!nat){
+      if(k===' '){e.preventDefault();el.paused?el.play():el.pause()}
+      else if(k==='m'){e.preventDefault();el.muted=!el.muted}
+      else if(k==='arrowleft'){e.preventDefault();el.currentTime=Math.max(0,el.currentTime-5)}
+      else if(k==='arrowright'){e.preventDefault();el.currentTime=Math.min(el.duration||1e9,el.currentTime+5)}
+    }
+  });
+});
+$('#tickets').addEventListener('click',function(e){var b=e.target.closest('.tk');if(b)playAt('full',full.chapters[+b.dataset.i].t,true)});
+$('#laneBar').addEventListener('click',function(e){var r=this.getBoundingClientRect();playAt('full',(e.clientX-r.left)/r.width*full.len,true)});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-play]');if(!b)return;
+  e.preventDefault();playAt(b.dataset.play,b.dataset.t!=null?+b.dataset.t:null);
+});
+
+/* ── 히어로 미니 도면 (backend/app/services/layout.py · frontend/src/mock/layout.js 규칙) ── */
+var ZONES=['A','B','C','D'],PER=12,SW=50,SH=80,ZY={A:40,B:200,C:300,D:460},AY={A:160,B:160,C:420,D:420},SPINE=90,ENT={x:40,y:160};
+function kindOf(z,i){if(z==='A'&&i<2)return 'disabled';if(z==='D'&&i>=PER-2)return 'ev';if(z==='B'&&i===0)return 'reserved';return 'normal'}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rand=rng(20261201),spaces=[];
+ZONES.forEach(function(z){for(var i=0;i<PER;i++){var k=kindOf(z,i);spaces.push({code:'B1-'+z+String(i+1).padStart(2,'0'),zone:z,idx:i,kind:k,x:140+i*60,y:ZY[z],occ:rand()<(k==='normal'?.6:.45)})}});
+spaces.forEach(function(s){if(s.kind==='ev'&&s.idx===PER-1)s.occ=false;if(s.kind==='disabled'&&s.idx===1)s.occ=false});
+function routeTo(s){var cx=s.x+SW/2,cy=s.y+SH/2,ay=AY[s.zone];var pts=[ENT,{x:SPINE,y:ENT.y},{x:SPINE,y:ay},{x:cx,y:ay},{x:cx,y:cy}];var d=0;for(var i=1;i<pts.length;i++)d+=Math.abs(pts[i].x-pts[i-1].x)+Math.abs(pts[i].y-pts[i-1].y);return {points:pts,distance:d}}
+var KC={disabled:'#2563eb',ev:'#06b6d4',reserved:'#eab308',normal:null};
+function drawMap(){
+  var g='<rect x="100" y="150" width="760" height="20" fill="#0f1a2e"/><rect x="100" y="410" width="760" height="20" fill="#0f1a2e"/><rect x="80" y="150" width="20" height="280" fill="#0f1a2e"/>';
+  g+='<g font-family="JetBrains Mono,monospace" font-weight="700">';
+  ZONES.forEach(function(z){g+='<text x="885" y="'+(ZY[z]+52)+'" fill="#6b7c99" font-size="26">'+z+'</text>'});
+  g+='<rect x="12" y="130" width="62" height="60" rx="6" fill="#0f8f4f"/><text x="43" y="168" fill="#fff" font-size="24" text-anchor="middle">IN</text>';
+  spaces.forEach(function(s,i){
+    var st=KC[s.kind];
+    g+='<g class="sp" id="sp'+i+'"><rect class="'+(s.occ?'sp-occ':'sp-empty')+'" x="'+s.x+'" y="'+s.y+'" width="'+SW+'" height="'+SH+'" rx="5" stroke-width="3"'+(st?' style="stroke:'+st+'"':'')+'/>';
+    if(s.occ)g+='<rect class="sp-car" x="'+(s.x+9)+'" y="'+(s.y+10)+'" width="'+(SW-18)+'" height="'+(SH-20)+'" rx="9"/>';
+    else if(s.kind==='ev')g+='<text x="'+(s.x+25)+'" y="'+(s.y+48)+'" fill="#06b6d4" font-size="20" text-anchor="middle">EV</text>';
+    else if(s.kind==='disabled')g+='<text x="'+(s.x+25)+'" y="'+(s.y+48)+'" fill="#3b82f6" font-size="18" text-anchor="middle">DIS</text>';
+    else if(s.kind==='reserved')g+='<text x="'+(s.x+25)+'" y="'+(s.y+50)+'" fill="#eab308" font-size="22" text-anchor="middle">R</text>';
+    g+='</g>';
+  });
+  g+='</g><g id="routeLayer"></g>';
+  $('#miniMap').innerHTML=g;
+}
+function updateLed(){
+  var e=spaces.filter(function(s){return !s.occ});
+  $('#ledEmpty').innerHTML=String(e.length).padStart(2,'0')+'<i>/48</i>';
+  $('#ledEv').textContent=e.filter(function(s){return s.kind==='ev'}).length;
+  $('#ledDis').textContent=e.filter(function(s){return s.kind==='disabled'}).length;
+}
+var target=null;
+function drawRoute(){
+  var L=$('#routeLayer');
+  if(!target){L.innerHTML='';return}
+  var r=routeTo(target);
+  L.innerHTML='<polyline class="route" points="'+r.points.map(function(p){return p.x+','+p.y}).join(' ')+'"/><rect class="target" x="'+(target.x-4)+'" y="'+(target.y-4)+'" width="'+(SW+8)+'" height="'+(SH+8)+'" rx="8"/>';
+  return r;
+}
+function findNearest(){
+  var best=null;spaces.forEach(function(s){if(!s.occ&&s.kind==='normal'){var r=routeTo(s);if(!best||r.distance<best.d)best={s:s,d:r.distance}}});
+  return best;
+}
+function showRoute(prefix){
+  var b=findNearest();
+  if(!b){target=null;drawRoute();$('#mapMsg').textContent='현재 일반 빈 자리가 없습니다';return}
+  target=b.s;drawRoute();
+  $('#mapMsg').textContent=(prefix||'가장 가까운 빈 자리')+' → '+b.s.code+' · 경로 길이 '+b.d+' (도면 단위)';
+}
+function flipSome(){
+  var n=1+Math.floor(rand()*2),changed=[];
+  for(var k=0;k<n;k++){var i=Math.floor(rand()*spaces.length),s=spaces[i];s.occ=!s.occ;changed.push(i)}
+  drawMap();
+  changed.forEach(function(i){var g=$('#sp'+i);if(g)g.classList.add('flash')});
+  updateLed();
+  if(target){if(target.occ){showRoute('선택한 자리가 차서 서버가 다시 추천')}else drawRoute()}
+}
+var simOn=!REDUCED,visible=true,timer=null;
+function syncSim(){
+  clearInterval(timer);timer=null;
+  if(simOn&&visible)timer=setInterval(flipSome,4000);
+  $('#simBtn').textContent=simOn?'시뮬레이션 정지':'시뮬레이션 재생';
+  $('#liveTag').textContent=simOn?'● LIVE':'■ PAUSED';
+}
+$('#simBtn').addEventListener('click',function(){simOn=!simOn;syncSim()});
+$('#findBtn').addEventListener('click',function(){if(target){target=null;drawRoute();$('#mapMsg').textContent='경로를 지웠습니다';this.textContent='빈 자리 찾기'}else{showRoute();this.textContent='경로 지우기'}});
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;syncSim()},{threshold:.1}).observe($('.board'));
+drawMap();updateLed();syncSim();
+
+/* ── B2 범례 ── */
+$('#legend').innerHTML=STATES.map(function(s){return '<li><i style="border-color:'+s[1]+';background:'+s[1]+'33"></i>'+s[0]+'</li>'}).join('');
+
+/* ── B4 AI 데모 ── */
+var ROI={x:160,w:160},CAR={w:150};
+function coverage(x){var ov=Math.max(0,Math.min(x+CAR.w,ROI.x+ROI.w)-Math.max(x,ROI.x));return ov*180/(ROI.w*210)}
+var cand=false;
+function onSlide(){
+  var x=+$('#slide').value,c=coverage(x),centerIn=(x+CAR.w/2)>=ROI.x&&(x+CAR.w/2)<=ROI.x+ROI.w;
+  $('#carBox').setAttribute('x',x);$('#carTag').setAttribute('x',x+6);
+  $('#cov').textContent=c.toFixed(2);
+  cand=c>=.35||centerIn&&c>0;
+  var p=$('#covPill');p.textContent=cand?'점유 후보':'후보 아님';p.className='pill '+(cand?'ok':'no');
+}
+var frames=[true,true,false,true,true];
+function drawFrames(){
+  $('#frames').innerHTML=frames.map(function(f,i){return '<button class="'+(f?'y':'n')+'" data-i="'+i+'" aria-label="프레임 '+(i+1)+' '+(f?'점유':'빈 자리')+'">F'+(i+1)+'<br>'+(f?'점유':'빈')+'</button>'}).join('');
+  var n=frames.filter(Boolean).length,ok=n>=3;
+  $('#vote').textContent=n+'/5 프레임 점유';
+  var p=$('#votePill');p.textContent=ok?'점유 확정':'빈 자리 유지';p.className='pill '+(ok?'ok':'mid');
+}
+$('#frames').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;frames[+b.dataset.i]=!frames[+b.dataset.i];drawFrames()});
+$('#pushFrame').addEventListener('click',function(){frames.shift();frames.push(cand);drawFrames()});
+$('#resetFrames').addEventListener('click',function(){frames=[true,true,false,true,true];drawFrames()});
+$('#slide').addEventListener('input',onSlide);onSlide();drawFrames();
+$('#metrics').innerHTML=METRICS.map(function(m){return '<div class="metric rv"><span class="tape o">샘플</span><small>학습 전 샘플 지표</small><div class="v">'+m[1]+'</div><small>'+m[0]+'</small></div>'}).join('');
+
+/* ── B5 권한 시뮬 ── */
+$('#roles').innerHTML=ROLES.map(function(r){return '<button class="key '+r.k+'" data-k="'+r.k+'" aria-pressed="false"><span class="bd">'+r.badge+'</span><span class="rl">'+r.role+'</span><span class="rd">'+r.desc+'</span></button>'}).join('');
+function runSim(k){
+  var s=SIM[k];$$('.key').forEach(function(b){var on=b.dataset.k===k;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  $('#chain').innerHTML=CHAIN.map(function(c,i){var cls=s.steps[i]?(k==='t'&&i===1?'hit':'hit'):'';if(k==='u'&&i===0)cls='stop';if(k==='t'&&i===0)cls='stop';return '<div class="'+cls+'"><b>'+(i+1)+'.</b> '+c+'</div>'}).join('');
+  var t=$('#term');t.innerHTML='';
+  s.lines.forEach(function(l,i){setTimeout(function(){t.insertAdjacentHTML('beforeend','<span class="l '+l[0]+'">'+l[1].replace(/</g,'&lt;')+'</span>')},REDUCED?0:i*420)});
+}
+$('#roles').addEventListener('click',function(e){var b=e.target.closest('.key');if(b)runSim(b.dataset.k)});
+runSim('t');
+
+/* ── B6 갤러리 · 아키텍처 · 표 ── */
+$('#gal').innerHTML=GALLERY.map(function(g,i){return '<button class="gi rv" aria-expanded="false" aria-label="'+g[1]+' 크게 보기"><div class="fr"><div class="im"><img src="docs/site/images/'+g[0]+'.jpg" loading="lazy" alt="'+g[1]+'" /></div><div class="cp"><b>B6-'+'ABCD'[i%4]+String(Math.floor(i/4)+1).padStart(2,'0')+'</b>'+g[1]+' · Netlify Mock 데모 · 가상 데이터</div></div></button>'}).join('');
+$('#gal').addEventListener('click',function(e){
+  var b=e.target.closest('.gi');if(!b)return;var open=!b.classList.contains('open');
+  $$('.gi.open').forEach(function(x){x.classList.remove('open');x.setAttribute('aria-expanded','false')});
+  if(open){b.classList.add('open');b.setAttribute('aria-expanded','true');setTimeout(function(){b.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'})},60)}
+});
+function node(x,y,w,h,title,sub,cls){var c={a:'#3a6cf0',b:'#facc15',c:'#06b6d4',d:'#16a34a',e:'#6b7c99'}[cls];return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#0b1220" stroke="'+c+'" stroke-width="2.5"/><text x="'+(x+w/2)+'" y="'+(y+h/2-(sub?3:-5))+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">'+title+'</text>'+(sub?'<text x="'+(x+w/2)+'" y="'+(y+h/2+16)+'" text-anchor="middle" font-size="11.5" fill="#9fb0c8">'+sub+'</text>':'')+'</g>'}
+function arrow(d,dash){return '<path d="'+d+'" fill="none" stroke="'+(dash?'#6b7c99':'#facc15')+'" stroke-width="2.5" '+(dash?'stroke-dasharray="7 6"':'')+' marker-end="url(#ah)"/>'}
+$('#arch').innerHTML='<svg viewBox="0 0 1000 400"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#facc15"/></marker></defs>'+
+ '<rect x="10" y="10" width="980" height="380" rx="10" fill="none" stroke="#1f2b42" stroke-dasharray="3 8"/>'+
+ '<text x="26" y="36" fill="#6b7c99" font-size="12" font-family="JetBrains Mono,monospace">B6 · SYSTEM ARCHITECTURE</text>'+
+ node(40,160,150,70,'브라우저','React 19 SPA','a')+
+ node(280,70,190,70,'Netlify','Mock 데모 (백엔드 없음)','e')+
+ node(280,250,190,70,'Render Static','운영 프런트엔드','a')+
+ node(560,155,200,80,'FastAPI','Render · Docker · 권한 미들웨어','b')+
+ node(830,155,140,80,'TiDB Cloud','MySQL 호환 · 9 테이블','d')+
+ node(560,300,200,70,'AI 파이프라인','탐지·추적 · ROI 판별 · OCR','c')+
+ node(560,40,200,70,'GitHub Actions','테스트 → 자동 배포','e')+
+ arrow('M190 185 C240 150 240 120 280 108',true)+arrow('M190 205 C240 240 240 270 280 285')+
+ arrow('M470 285 C520 270 520 215 560 205')+arrow('M760 195 L830 195')+
+ arrow('M660 300 L660 238')+
+ arrow('M660 110 L660 153',true)+
+ '<text x="672" y="276" fill="#9fb0c8" font-size="11.5">바뀐 결과만 /api/ingest</text>'+
+ '<text x="496" y="262" fill="#9fb0c8" font-size="11.5" transform="rotate(-24 496 262)">REST · JWT</text>'+
+ '<text x="40" y="372" fill="#34f5a1" font-size="12.5">⇄ WS /ws/live : FastAPI가 바뀐 점유 상태를 접속 중인 모든 화면에 즉시 푸시</text>'+
+ '<text x="674" y="137" fill="#9fb0c8" font-size="11.5">테스트 통과 후 배포</text>'+
+ '</svg>';
+$('#why').innerHTML=WHY.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('');
+
+/* ── B7 로그 · 상태 · B8 팀 · EXIT ── */
+$('#log').innerHTML=LOGS.map(function(l,i){return '<div class="ev"><div class="h"><span class="badge al">이상 #'+(i+1)+'</span><span class="badge ok">처리 완료</span></div><div><dl style="margin:0"><dt>문제</dt><dd>'+l[0]+'</dd></dl></div><div><dl style="margin:0"><dt>원인 · 해결</dt><dd>'+l[1]+'<br>→ '+l[2]+'</dd></dl></div><div class="res"><dl style="margin:0"><dt>결과</dt><dd>'+l[3]+'</dd></dl></div></div>'}).join('');
+$('#status').innerHTML=STATUS.map(function(s){return '<div class="lamp '+s.c+'"><h3><i></i>'+s.t+'</h3><div class="sub">'+s.sub+'</div><ul>'+s.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+$('#team').innerHTML=TEAM.map(function(t){return '<div class="pass rv"><div class="band"><span>PARKPICK <b>PASS</b></span><span>'+t.code+'</span></div><div class="bd"><div class="av">'+t.init+'</div><h3>'+t.n+(t.tag?'<span class="tag">'+t.tag+'</span>':'')+'</h3><div class="role">'+t.role+'</div><ul>'+t.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div><div class="ft"><span>3조</span><span>2026</span></div></div>'}).join('');
+$('#rcRows').innerHTML=DOCS.map(function(d){return '<a class="row" href="'+d[1]+'" target="_blank" rel="noopener"><span>'+d[0]+'</span><span>'+d[2]+' ↗</span></a>'}).join('');
+
+observeRv();buildPath();onScroll();
+})();
+</script>
+</body>
+</html>
