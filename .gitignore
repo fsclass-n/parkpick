@@ -44,3 +44,6 @@ Thumbs.db
 
 # Pages 배포 시 워크플로가 docs/video 에서 복사하는 미디어
 docs/site/media/
+docs/site/assets/
+docs/site/docs/
+docs/site/present.html

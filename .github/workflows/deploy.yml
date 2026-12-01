@@ -86,6 +86,10 @@ jobs:
           cp docs/video/parkpick_final.mp4 docs/video/parkpick_highlight_3min.mp4 \
              docs/video/video-thumbnail.png docs/video/highlight-thumbnail.png \
              docs/video/parkpick_final.vtt docs/video/parkpick_highlight_3min.vtt docs/site/media/
+          cp present.html docs/site/
+          mkdir -p docs/site/assets docs/site/docs
+          cp -r assets/slides docs/site/assets/
+          cp docs/프로젝트_발표자료.pptx docs/site/docs/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs/site

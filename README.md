@@ -45,7 +45,7 @@
 | ⚙️ API | Backend API · Swagger `/docs` | https://parkpick-api.onrender.com |
 | 📖 소개 | 프로젝트 포트폴리오 페이지 | https://fsclass-n.github.io/parkpick/ |
 | 🎬 시연 | 10분 발표·시연 영상 / 3분 · 60초 하이라이트 | [본편](docs/video/parkpick_final.mp4) · [3분 하이라이트](docs/video/parkpick_highlight_3min.mp4) · [60초](docs/video/parkpick_highlight.mp4) · [자막](docs/video/parkpick_final.srt) |
-| 📊 발표 | 발표자료 PPTX | [다운로드](docs/프로젝트_발표자료.pptx) |
+| 📊 발표 | 온라인 발표 · 발표자료 PPTX | [온라인 발표 보기](https://fsclass-n.github.io/parkpick/present.html) · [PPTX 다운로드](docs/프로젝트_발표자료.pptx) |
 | 📄 산출물 | 진행일지·산출물(hwpx)·PDF | [docs/](docs/README.md) · [docs/pdf/](docs/pdf) |
 | 💻 소스 | 소스코드 | https://github.com/fsclass-n/parkpick |
 
