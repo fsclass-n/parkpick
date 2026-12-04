@@ -13,6 +13,7 @@ export const NAV = [
   { to: '/guide', label: '주차 유도', icon: 'fa-route' },
   { to: '/find-car', label: '내 차 찾기', icon: 'fa-magnifying-glass-location' },
   { to: '/reports', label: '운영 리포트', icon: 'fa-chart-line' },
+  { to: '/tutorial', label: '활용 가이드', icon: 'fa-graduation-cap' },
 ]
 
 const navClass = ({ isActive }) =>

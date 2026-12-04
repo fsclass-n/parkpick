@@ -14,6 +14,7 @@ import { useAuth } from './context/AuthContext'
 
 // 차트·관제 화면은 지연 로딩으로 초기 번들 크기 축소
 const Monitor = lazy(() => import('./pages/Monitor'))
+const Tutorial = lazy(() => import('./pages/Tutorial'))
 const Reports = lazy(() => import('./pages/Reports'))
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
@@ -36,6 +37,7 @@ export default function App() {
         <Route path="login" element={<GuestOnly><Login /></GuestOnly>} />
         <Route path="oauth/callback" element={<OAuthCallback />} />
         <Route path="guide" element={<Guide />} />
+        <Route path="tutorial" element={<Tutorial />} />
         <Route path="find-car" element={<FindCar />} />
         <Route path="monitor" element={<ProtectedRoute><Monitor /></ProtectedRoute>} />
         <Route path="reports" element={<ProtectedRoute><Reports /></ProtectedRoute>} />
